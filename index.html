@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeriesApp · Catálogo</title>
+
+  <!-- Bootstrap 5.3.9 (CSS) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Aquí irá el <link> de Google Fonts -->
+
+  <!-- Estilos propios: después de Bootstrap para poder sobrescribirlo -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación común -->
+  <header>
+    <nav class="navbar navbar-expand-md bg-body-tertiary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">SeriesApp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Catálogo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="favoritos.html">Favoritos</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+
+    <h1 class="mb-4">Catálogo de series</h1>
+
+    <!-- Controles: buscar, filtrar, ordenar -->
+    <section id="controles" class="row g-3 mb-4">
+      <div class="col-12 col-md-6">
+        <label for="buscador" class="form-label">Buscar</label>
+        <input type="search" class="form-control" id="buscador" placeholder="Nombre de la serie…">
+      </div>
+      <div class="col-6 col-md-3">
+        <label for="filtro-genero" class="form-label">Género</label>
+        <select class="form-select" id="filtro-genero">
+          <option value="" selected>Todos</option>
+          <!-- Las demás opciones se generan desde JS -->
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label for="orden" class="form-label">Ordenar por</label>
+        <select class="form-select" id="orden">
+          <option value="" selected>Sin ordenar</option>
+          <option value="nombre">Nombre (A-Z)</option>
+          <option value="puntuacion">Puntuación</option>
+          <option value="estreno">Fecha de estreno</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Indicador de carga (JS le pone/quita d-none) -->
+    <div id="cargando" class="d-flex justify-content-center my-5">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Cargando series…</span>
+      </div>
+    </div>
+
+    <!-- Mensaje de error (oculto hasta que JS lo necesite) -->
+    <div id="error" class="alert alert-danger d-none" role="alert"></div>
+
+    <!-- Rejilla de tarjetas: JS mete aquí una .col por serie.
+         1 columna en móvil, 2 en tableta pequeña, 3 en tableta, 4 en escritorio -->
+    <section id="catalogo" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4"></section>
+
+    <!--
+      Ejemplo de tarjeta para copiar en el template literal de tarjetas.js:
+
+      <div class="col">
+        <article class="card h-100" data-id="1">
+          <img src="IMAGEN" class="card-img-top" alt="Póster de NOMBRE">
+          <div class="card-body">
+            <h2 class="card-title h5">NOMBRE</h2>
+            <p class="card-text">GÉNEROS</p>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span>★ PUNTUACIÓN</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-accion="favorito"
+                    aria-label="Añadir a favoritos">♡</button>
+          </div>
+        </article>
+      </div>
+    -->
+  </main>
+
+  <!-- Modal de detalle: el contenido lo rellena JS -->
+  <div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="modal-titulo"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="modal-cuerpo"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-danger" id="modal-favorito">Añadir a favoritos</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container py-4 text-center">
+    <p class="mb-0">Datos de <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVMaze</a></p>
+  </footer>
+
+  <!-- Bootstrap 5.3.9 (JS: menú móvil y modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="javascript/storage.js"></script>
+  <script src="javascript/api.js"></script>
+  <script src="javascript/tarjetas.js"></script>
+  <script src="javascript/catalogo.js"></script>
+</body>
+</html>

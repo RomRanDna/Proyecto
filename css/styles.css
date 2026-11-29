@@ -1,0 +1,39 @@
+/* =========================================================
+   PALETA Y TIPOGRAFÍA: el ÚNICO sitio donde se cambian.
+   Requisito: "la paleta de toda la app se cambia desde un solo sitio".
+   Decisión: variables CSS en :root, porque … (y no colores escritos a mano en cada regla, porque …)
+   ========================================================= */
+:root {
+  /* Tu paleta */
+  --color-fondo: ;
+  --color-superficie: ;   /* tarjetas, modal */
+  --color-texto: ;
+  --color-acento: ;       /* favorito, botones principales */
+  --color-secundario: ;
+
+  /* Tipografías */
+  --fuente-titulos: ;
+  --fuente-texto: ;
+
+  /* Conectar tu paleta con Bootstrap, para que sus componentes
+     (botones, enlaces, modal…) también cambien desde aquí */
+  --bs-body-bg: var(--color-fondo);
+  --bs-body-color: var(--color-texto);
+  --bs-link-color: var(--color-acento);
+}
+
+/* ---------- Base ---------- */
+
+/* ---------- Navegación ---------- */
+
+/* ---------- Controles (buscador, filtros) ---------- */
+
+/* ---------- Tarjetas ---------- */
+
+/* Estado visual de favorita (se activa con classList desde JS) */
+.es-favorita {
+}
+
+/* ---------- Modal ---------- */
+
+/* ---------- Favoritos ---------- */

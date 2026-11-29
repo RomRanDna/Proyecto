@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeriesApp · Favoritos</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-md bg-body-tertiary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">SeriesApp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Catálogo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="favoritos.html">Favoritos</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+
+    <h1 class="mb-4">Mis favoritas</h1>
+
+    <!-- Resumen -->
+    <section id="resumen" class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <p class="card-text mb-1">Favoritas</p>
+            <p class="fs-3 fw-bold mb-0" id="total-favoritas">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <p class="card-text mb-1">Puntuación media</p>
+            <p class="fs-3 fw-bold mb-0" id="media-favoritas">–</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sin favoritas (JS le quita d-none si la lista está vacía) -->
+    <div id="sin-favoritas" class="alert alert-info d-none" role="alert">
+      Todavía no tienes series favoritas.
+      <a href="index.html" class="alert-link">Descubre series en el catálogo</a>.
+    </div>
+
+    <!-- Rejilla de favoritas (mismo formato que el catálogo) -->
+    <section id="favoritos" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4"></section>
+  </main>
+
+  <footer class="container py-4 text-center">
+    <p class="mb-0">Datos de <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVMaze</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="javascript/storage.js"></script>
+  <script src="javascript/tarjetas.js"></script>
+  <script src="javascript/favoritos.js"></script>
+</body>
+</html>
