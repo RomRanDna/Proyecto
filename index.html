@@ -3,123 +3,205 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SeriesApp · Catálogo</title>
+  <title>SeriesApp · Catálogo de series</title>
 
   <!-- Bootstrap 5.3.9 (CSS) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 
-  <!-- Aquí irá el <link> de Google Fonts -->
+  <!-- Tipografías: Anton (titulares), IBM Plex Sans (texto), IBM Plex Mono (datos) -->
+  <!-- Favicon dentro del HTML: evita el error 404 de /favicon.ico en la consola -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23d63a24%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-weight=%27bold%27 font-size=%2714%27 fill=%27white%27 text-anchor=%27middle%27%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Estilos propios: después de Bootstrap para poder sobrescribirlo -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Barra de navegación común -->
+  <!-- ===== Barra de navegación común ===== -->
   <header>
-    <nav class="navbar navbar-expand-md bg-body-tertiary">
+    <nav class="navbar navbar-expand-md nav-app" aria-label="Principal">
       <div class="container">
-        <a class="navbar-brand" href="index.html">SeriesApp</a>
+        <a class="navbar-brand marca" href="index.html">
+          <span class="marca__canal" aria-hidden="true">SA</span>
+          SeriesApp
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav ms-auto gap-md-3">
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="index.html">Catálogo</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="favoritos.html">Favoritos</a>
+              <a class="nav-link" href="favoritos.html">Mis listas</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
+    <div class="barras-ajuste" aria-hidden="true"></div>
   </header>
 
   <main class="container py-4">
 
-    <h1 class="mb-4">Catálogo de series</h1>
+    <!-- ===== Cabecera ===== -->
+    <header class="cabecera">
+      <p class="cabecera__antetitulo">En antena</p>
+      <h1 class="cabecera__titulo">Catálogo</h1>
+      <p class="cabecera__bajada">Todas las series del catálogo de TVMaze. Busca, filtra por género y apunta las que quieras ver.</p>
+    </header>
 
-    <!-- Controles: buscar, filtrar, ordenar -->
-    <section id="controles" class="row g-3 mb-4">
-      <div class="col-12 col-md-6">
-        <label for="buscador" class="form-label">Buscar</label>
-        <input type="search" class="form-control" id="buscador" placeholder="Nombre de la serie…">
+    <!-- ===== ¿Qué veo hoy? (reto personal) =====
+         Al pulsar #btn-que-veo, JS elige una serie del género que más se repite
+         en tus listas y la abre en la modal. El motivo va en #modal-motivo. -->
+    <section class="que-veo" aria-labelledby="titulo-que-veo">
+      <div>
+        <h2 class="que-veo__titulo" id="titulo-que-veo">¿Qué veo hoy?</h2>
+        <p class="que-veo__texto mb-0">Te elegimos una serie según lo que más se repite en tus listas.</p>
       </div>
-      <div class="col-6 col-md-3">
-        <label for="filtro-genero" class="form-label">Género</label>
-        <select class="form-select" id="filtro-genero">
-          <option value="" selected>Todos</option>
-          <!-- Las demás opciones se generan desde JS -->
-        </select>
-      </div>
-      <div class="col-6 col-md-3">
-        <label for="orden" class="form-label">Ordenar por</label>
-        <select class="form-select" id="orden">
-          <option value="" selected>Sin ordenar</option>
-          <option value="nombre">Nombre (A-Z)</option>
-          <option value="puntuacion">Puntuación</option>
-          <option value="estreno">Fecha de estreno</option>
-        </select>
+      <button type="button" class="btn-app btn-app--rojo que-veo__boton" id="btn-que-veo">
+        <span aria-hidden="true">▶</span> Sorpréndeme
+      </button>
+    </section>
+
+    <!-- ===== Controles: buscar, filtrar, ordenar ===== -->
+    <section id="controles" class="controles" aria-label="Buscar y filtrar">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-7">
+          <label for="buscador" class="form-label">Buscar por nombre</label>
+          <input type="search" class="form-control" id="buscador" placeholder="Ej.: Lost, Fargo, Sherlock…" autocomplete="off">
+        </div>
+        <div class="col-8 col-lg-3">
+          <label for="orden" class="form-label">Ordenar por</label>
+          <select class="form-select" id="orden">
+            <option value="" selected>Sin ordenar</option>
+            <option value="nombre">Nombre (A-Z)</option>
+            <option value="puntuacion">Puntuación (mayor primero)</option>
+            <option value="estreno">Estreno (más reciente)</option>
+          </select>
+        </div>
+        <div class="col-4 col-lg-2 text-end">
+          <p class="atajo mb-2"><kbd>Esc</kbd> limpia la búsqueda</p>
+        </div>
+
+        <div class="col-12">
+          <span class="form-label d-block" id="etiqueta-generos">Género</span>
+          <!-- JS genera un botón .chip-genero por género con data-genero="Drama".
+               El activo lleva la clase .activo (classList). -->
+          <div id="filtro-generos" class="generos" role="group" aria-labelledby="etiqueta-generos">
+            <button type="button" class="chip-genero activo" data-genero="">Todos</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Indicador de carga (JS le pone/quita d-none) -->
-    <div id="cargando" class="d-flex justify-content-center my-5">
-      <div class="spinner-border" role="status">
-        <span class="visually-hidden">Cargando series…</span>
+    <!-- Contador de resultados (JS escribe el número) -->
+    <p class="contador" aria-live="polite"><span id="contador-series">0</span> series en antena</p>
+
+    <!-- ===== Estado: cargando (JS le pone/quita d-none) ===== -->
+    <div id="cargando" class="sintonizando" role="status">
+      <div class="sintonizando__barras" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
       </div>
+      <p class="sintonizando__texto mb-0">Sintonizando…</p>
     </div>
 
-    <!-- Mensaje de error (oculto hasta que JS lo necesite) -->
-    <div id="error" class="alert alert-danger d-none" role="alert"></div>
+    <!-- ===== Estado: error (oculto hasta que JS lo necesite) ===== -->
+    <div id="error" class="sin-senal d-none" role="alert">
+      <h2 class="sin-senal__titulo">Sin señal</h2>
+      <p class="sin-senal__texto" id="error-mensaje">No hemos podido cargar las series. Comprueba tu conexión e inténtalo de nuevo.</p>
+      <button type="button" class="btn-app btn-app--rojo" id="btn-reintentar">Reintentar</button>
+    </div>
 
-    <!-- Rejilla de tarjetas: JS mete aquí una .col por serie.
-         1 columna en móvil, 2 en tableta pequeña, 3 en tableta, 4 en escritorio -->
-    <section id="catalogo" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4"></section>
+    <!-- ===== Estado: sin resultados en la búsqueda ===== -->
+    <div id="sin-resultados" class="vacio d-none">
+      <h2 class="vacio__titulo">Nada en este canal</h2>
+      <p class="mb-0">Ninguna serie coincide con tu búsqueda. Prueba con otro nombre o quita el filtro de género.</p>
+    </div>
+
+    <!-- ===== Rejilla de tarjetas =====
+         JS mete aquí una .col por serie.
+         1 columna en móvil, 2 en móvil grande, 3 en tableta, 4 en escritorio, 5 en pantallas grandes -->
+    <section id="catalogo" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"
+             aria-label="Series"></section>
 
     <!--
-      Ejemplo de tarjeta para copiar en el template literal de tarjetas.js:
+      ===== Ejemplo de tarjeta para copiar en el template literal de tarjetas.js =====
+      (Si es favorita, añade "es-favorita" a <article> y cambia ♡ por ♥.
+       Si no hay imagen, usa una por defecto. Si rating es null, usa
+       la clase tarjeta-serie__nota--vacia y pon "–".)
 
       <div class="col">
-        <article class="card h-100" data-id="1">
-          <img src="IMAGEN" class="card-img-top" alt="Póster de NOMBRE">
-          <div class="card-body">
-            <h2 class="card-title h5">NOMBRE</h2>
-            <p class="card-text">GÉNEROS</p>
+        <article class="tarjeta-serie" data-id="ID" tabindex="0">
+          <div class="tarjeta-serie__poster">
+            <img src="IMAGEN" alt="Póster de NOMBRE" loading="lazy">
+            <span class="tarjeta-serie__nota">★ PUNTUACIÓN</span>
+            <button type="button" class="btn-fav" data-accion="favorito"
+                    aria-label="Añadir NOMBRE a favoritas" aria-pressed="false">♡</button>
           </div>
-          <div class="card-footer d-flex justify-content-between align-items-center">
-            <span>★ PUNTUACIÓN</span>
-            <button type="button" class="btn btn-outline-danger btn-sm" data-accion="favorito"
-                    aria-label="Añadir a favoritos">♡</button>
+          <div class="tarjeta-serie__cuerpo">
+            <h2 class="tarjeta-serie__titulo">NOMBRE</h2>
+            <p class="tarjeta-serie__generos">DRAMA · THRILLER</p>
+            <p class="tarjeta-serie__meta dato">AÑO · IDIOMA</p>
           </div>
         </article>
       </div>
     -->
   </main>
 
-  <!-- Modal de detalle: el contenido lo rellena JS -->
-  <div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+  <!-- ===== Modal de detalle rápido (NO semántico: el contenido lo genera JS) ===== -->
+  <div class="modal fade modal-app" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="modal-titulo"></h2>
+          <h2 class="modal-title" id="modal-titulo"></h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
+        <!--
+          Ejemplo de lo que JS puede meter en #modal-cuerpo:
+          <div class="row g-4">
+            <div class="col-md-4"><img class="modal-serie__poster" src="..." alt="..."></div>
+            <div class="col-md-8">
+              <div class="modal-serie__resumen">SUMMARY</div>
+              <dl class="ficha">
+                <dt>Estreno</dt><dd>2013-06-24</dd>
+                <dt>Idioma</dt><dd>English</dd>
+                <dt>Géneros</dt><dd>Drama · Sci-Fi</dd>
+                <dt>Nota</dt><dd>6.5 / 10</dd>
+              </dl>
+            </div>
+          </div>
+        -->
+        <!-- Solo para "¿Qué veo hoy?": JS escribe el motivo y le quita d-none.
+             Ej.: "Porque tienes 7 series de Drama en tus listas" -->
+        <p class="modal-motivo d-none" id="modal-motivo"></p>
         <div class="modal-body" id="modal-cuerpo"></div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-danger" id="modal-favorito">Añadir a favoritos</button>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <div class="modal-footer justify-content-between">
+          <!-- JS pone el href: detalle.html?id=ID -->
+          <a class="btn-app text-decoration-none" id="modal-ver-ficha" href="detalle.html">Ver ficha completa</a>
+          <!-- Botones de listas: data-lista dice a qué lista va.
+               Si la serie ya está, JS le pone .en-lista (classList). -->
+          <div class="d-flex flex-wrap gap-2" id="modal-listas">
+            <button type="button" class="btn-app" data-lista="pendientes">+ Pendientes</button>
+            <button type="button" class="btn-app" data-lista="vistas">✓ Vistas</button>
+            <button type="button" class="btn-app btn-app--rojo" id="modal-favorito" data-lista="favoritas">♡ Favorita</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <footer class="container py-4 text-center">
-    <p class="mb-0">Datos de <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVMaze</a></p>
+  <footer class="pie">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>SeriesApp · Proyecto DWEC + DIW</span>
+      <span>Datos de <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVMaze</a></span>
+    </div>
   </footer>
 
   <!-- Bootstrap 5.3.9 (JS: menú móvil y modal) -->

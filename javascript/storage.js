@@ -24,3 +24,15 @@ const CLAVE_FAVORITOS = "seriesapp-favoritos";
 //  - Si ya está, quitarla; si no, añadirla.
 //  - Aquí encaja bien el spread para añadir sin modificar: [...favoritos, nueva]
 //  - Después: guardar y volver a pintar.
+
+// ---------- LISTAS PROPIAS (reto personal) ----------
+// Si haces listas, en vez de un array de favoritas guarda UN objeto:
+//   { favoritas: [], pendientes: [], vistas: [] }
+// (el nombre de cada lista coincide con los data-lista del HTML).
+// De cada serie guarda también averageRuntime: lo necesita el planificador.
+//
+// TODO: leerListas()                     → objeto vacío si no hay nada guardado
+// TODO: guardarListas(listas)
+// TODO: estaEnLista(nombreLista, id)     → some
+// TODO: alternarEnLista(nombreLista, serie)
+//        → quitar con filter, o añadir con [...lista, serie]

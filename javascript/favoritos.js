@@ -16,3 +16,27 @@
 // ---------- EVENTOS ----------
 // TODO: "click" con delegación en #favoritos → quitar favorita
 //       → guardar → volver a pintar.
+
+// ---------- PESTAÑAS DE LISTAS ----------
+// TODO: click con DELEGACIÓN en #pestanas → dataset.lista → listaActiva →
+//       mover .activa con classList → pintarFavoritos()
+//       #num-favoritas, #num-pendientes, #num-vistas → length de cada lista.
+
+// ---------- PLANIFICADOR DE MARATÓN (reto personal) ----------
+// TODO: pintarPlanificador()
+//  - Una .fila-maraton por serie de Pendientes (ejemplo en favoritos.html).
+//  - Si Pendientes está vacía → quitar d-none a #maraton-sin-series.
+//
+// TODO: "submit" en #form-maraton (event.preventDefault()) → calcularMaraton()
+//  - Filas marcadas: filter de las .fila-maraton con el checkbox checked.
+//  - Pasar cada fila a { nombre, episodios, minutos } (map).
+//    minutos = averageRuntime ?? 45  (puede venir null)
+//  - Total de minutos con reduce.
+//  - Pausas: Math.floor((totalEpisodios - 1) / cada) * minutosPausa.
+//  - Hora de fin: new Date() con la hora de #maraton-inicio + minutos,
+//    toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }).
+//  - Pintar #maraton-total ("5 h 20 min"), #maraton-fin, #maraton-episodios,
+//    #maraton-pausas y el horario en #maraton-horario.
+//  - Guardar el plan en sessionStorage (y recuperarlo al cargar la página).
+//
+// Decisión: sessionStorage para el plan, porque … (y no localStorage, porque …)

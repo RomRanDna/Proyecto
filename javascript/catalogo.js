@@ -12,7 +12,7 @@ let generoActivo = "";
 let ordenActivo = "";
 
 // ---------- REFERENCIAS AL DOM ----------
-// TODO: querySelector de #catalogo, #buscador, #filtro-genero, #orden, #cargando, #error, modal…
+// TODO: querySelector de #catalogo, #buscador, #filtro-generos, #orden, #cargando, #error, #sin-resultados, #contador-series, modal…
 
 // ---------- CÁLCULO DE LO QUE SE VE ----------
 // TODO: obtenerSeriesVisibles()
@@ -33,7 +33,8 @@ let ordenActivo = "";
 
 // TODO: pintarGeneros()
 //  - Sacar todos los géneros sin repetir a partir de los datos
-//    (pista: flatMap + Set, o reduce) y crear las <option>.
+//    (pista: flatMap + Set, o reduce) y crear un <button class="chip-genero" data-genero="..."> por género
+//    dentro de #filtro-generos (el botón "Todos" ya está en el HTML).
 
 // TODO: abrirModal(serie)
 //  - Rellenar #modal-titulo y #modal-cuerpo (summary, premiered, language…).
@@ -45,7 +46,9 @@ let ordenActivo = "";
 // Bloque: 🖱️ Eventos (mínimo 4 tipos distintos, uno de teclado)
 //
 // TODO: "input" en #buscador → actualizar textoBusqueda y pintar()
-// TODO: "change" en #filtro-genero y #orden → actualizar estado y pintar()
+// TODO: "change" en #orden → actualizar estado y pintar()
+// TODO: "click" en #filtro-generos con DELEGACIÓN → leer dataset.genero,
+//       mover la clase .activo con classList y pintar()
 // TODO: "click" en #catalogo con DELEGACIÓN:
 //  - event.target.closest("[data-accion='favorito']") → alternar favorita
 //      y stopPropagation() para que NO se abra el modal
@@ -62,3 +65,19 @@ let ordenActivo = "";
 //  - try { seriesOriginales = await ... ; pintarGeneros(); pintar(); }
 //  - catch (error) { mostrar mensaje claro en #error }
 //  - finally { ocultar #cargando }
+
+// ---------- ¿QUÉ VEO HOY? (reto personal) ----------
+// TODO: click en #btn-que-veo → queVeoHoy()
+//  1. Todas mis series guardadas (las 3 listas juntas) → géneros con flatMap.
+//  2. Contar cada género con reduce → { Drama: 7, Crime: 3 }.
+//  3. El género que más se repite.
+//  4. filter del catálogo: de ese género y que NO esté en mis listas (some).
+//  5. Una al azar: Math.floor(Math.random() * candidatas.length).
+//  6. abrirModal(serie) y escribir el motivo en #modal-motivo (quitarle d-none).
+//     Al abrir la modal desde una tarjeta normal, volver a ocultar #modal-motivo.
+//  Casos límite: listas vacías o sin candidatas → mensaje para el usuario.
+
+// ---------- BOTONES DE LISTAS EN LA MODAL ----------
+// TODO: click con DELEGACIÓN en #modal-listas → closest("[data-lista]") →
+//       dataset.lista → alternarEnLista(nombreLista, serie) →
+//       .en-lista con classList, y volver a pintar() las tarjetas.
