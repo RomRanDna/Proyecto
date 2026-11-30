@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 295" width="210" height="295">
+  <!-- Imagen por defecto para las series sin póster (serie.image === null) -->
+  <rect width="210" height="295" fill="#1a1712"/>
+  <!-- barras de ajuste -->
+  <g transform="translate(35 95)">
+    <rect x="0"   width="20" height="60" fill="#efe8da"/>
+    <rect x="20"  width="20" height="60" fill="#edb431"/>
+    <rect x="40"  width="20" height="60" fill="#3e8e5a"/>
+    <rect x="60"  width="20" height="60" fill="#2b44b5"/>
+    <rect x="80"  width="20" height="60" fill="#d63a24"/>
+    <rect x="100" width="20" height="60" fill="#6b6455"/>
+    <rect x="120" width="20" height="60" fill="#fbf7ef"/>
+  </g>
+  <text x="105" y="190" fill="#efe8da" font-family="monospace" font-size="14" font-weight="bold"
+        text-anchor="middle" letter-spacing="2">SIN IMAGEN</text>
+</svg>

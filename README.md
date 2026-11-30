@@ -1,6 +1,6 @@
 # SeriesApp
 
-Aplicación para descubrir series (API de TVMaze), ver su ficha y organizarlas en listas propias (favoritas, pendientes, vistas).
+Aplicación para descubrir series (API de TVMaze), ver su detalle y organizarlas en listas propias (favoritas, pendientes, vistas).
 
 Proyecto final del 1.er trimestre · DWEC + DIW · CFGS DAW 2.º
 
@@ -11,21 +11,19 @@ Proyecto final del 1.er trimestre · DWEC + DIW · CFGS DAW 2.º
 1. Descomprimir el ZIP.
 2. Abrir `index.html` en el navegador (doble clic; no hace falta servidor). Necesita conexión a internet para la API, Bootstrap y las fuentes.
 3. **Catálogo:** buscar por nombre (la lista se actualiza al escribir; `Esc` limpia), filtrar por género con los chips y ordenar con el desplegable.
-4. **Detalle rápido:** pulsar una tarjeta abre una ventana modal. El corazón de la tarjeta marca/desmarca favorita sin abrir la modal.
-5. **Ficha completa:** desde la modal, "Ver ficha completa" abre `detalle.html?id=…`.
-6. **Mis listas:** `favoritos.html` muestra cada lista, cuántas series tiene y su puntuación media.
+4. **Detalle:** pulsar una tarjeta abre una ventana modal con la información ampliada y los botones de listas. El corazón de la tarjeta marca/desmarca favorita sin abrir la modal.
+5. **Mis listas:** `favoritos.html` muestra cada lista, cuántas series tiene y su puntuación media.
 
 ## Capturas
 
-| Catálogo | Modal de detalle | Ficha | Mis listas |
-|---|---|---|---|
-| ![Catálogo](img/captura-catalogo.png) | ![Modal](img/captura-modal.png) | ![Ficha](img/captura-detalle.png) | ![Mis listas](img/captura-listas.png) |
+| Catálogo | Modal de detalle | Mis listas |
+|---|---|---|
+| ![Catálogo](img/captura-catalogo.png) | ![Modal](img/captura-modal.png) | ![Mis listas](img/captura-listas.png) |
 
 ## Estructura
 
 ```
-index.html          → Catálogo + modal de detalle rápido (contenido generado con JS)
-detalle.html        → Ficha completa de una serie (estructura semántica en el HTML)
+index.html          → Catálogo + modal de detalle (contenido generado con JS)
 favoritos.html      → Mis listas: favoritas, pendientes, vistas
 css/styles.css      → Estilos propios (paleta y tipografía en :root, al principio)
 javascript/
@@ -33,19 +31,9 @@ javascript/
   storage.js        → localStorage (listas) y sessionStorage
   tarjetas.js       → HTML de las tarjetas (compartido)
   catalogo.js       → Lógica del catálogo
-  detalle.js        → Lógica de la ficha
   favoritos.js      → Lógica de Mis listas
 img/                → Imágenes propias y capturas
 ```
-
-### Dos detalles distintos
-
-| | Modal (`index.html`) | Ficha (`detalle.html`) |
-|---|---|---|
-| Cómo se construye | El contenido lo genera JS con template literals | La estructura está escrita en HTML; JS solo rellena huecos con `id` |
-| Etiquetas | `div` genéricos dentro de la modal de Bootstrap | `article`, `header`, `figure`, `section`, `dl`, `aside`, `time` |
-| Datos | Los del array ya cargado (sin nueva petición) | Petición nueva a `/shows/:id` |
-| Para qué | Vistazo rápido sin salir del catálogo | Página enlazable, con toda la información |
 
 ---
 
@@ -131,7 +119,7 @@ Todas las variables están en `:root`, en el bloque 1 de `css/styles.css`. Cambi
 
 ### 1. Listas propias
 - **Qué es:** además de favoritas, listas de Pendientes y Vistas.
-- **Dónde:** botones `data-lista` en la modal y en la ficha; pestañas en `favoritos.html`.
+- **Dónde:** botones `data-lista` en la modal; pestañas en `favoritos.html`.
 - **Cómo funciona:**
 - **Dificultades:**
 

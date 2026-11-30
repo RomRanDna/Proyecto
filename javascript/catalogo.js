@@ -2,17 +2,18 @@
 // catalogo.js · Lógica de index.html
 // =========================================================
 
-// ---------- ESTADO ----------
-// Los datos viven aquí, no en el HTML.
-// seriesOriginales NO se modifica nunca (requisito): buscar, filtrar y ordenar
-// trabajan sobre copias.
 let seriesOriginales = [];
+let seriesVisibles = [];
 let textoBusqueda = "";
-let generoActivo = "";
+let generoActivo = "Todos";
 let ordenActivo = "";
 
 // ---------- REFERENCIAS AL DOM ----------
 // TODO: querySelector de #catalogo, #buscador, #filtro-generos, #orden, #cargando, #error, #sin-resultados, #contador-series, modal…
+
+const lista = document.querySelector(".lista-series");
+
+
 
 // ---------- CÁLCULO DE LO QUE SE VE ----------
 // TODO: obtenerSeriesVisibles()
@@ -25,11 +26,47 @@ let ordenActivo = "";
 //
 // Decisión: … , porque … (y no … , porque …)
 
+function obtenerSeriesVisibles() {
+    seriesVisibles = seriesOriginales;
+}
+
 // ---------- PINTAR ----------
 // TODO: pintar()
 //  - Una sola función que se llama CADA VEZ que cambia el estado.
 //  - Genera el HTML de las tarjetas con map + crearTarjeta y lo mete en #catalogo.
 //  - Si no hay resultados, un mensaje.
+
+function renderizar() {
+
+    lista.innerHTML = "";
+
+    seriesVisibles.forEach(serie => {
+
+        const item = document.createElement("li");
+
+        item.classList.add("col");
+
+        item.innerHTML = `
+            <article class="tarjeta-serie" data-id="${serie.id}" tabindex="0">
+                <div class="tarjeta-serie__poster">
+                    <img src="${imagen}" alt="Póster de ${serie.name}" loading="lazy">
+                    <span class="tarjeta-serie__nota">★ ${nota}</span>
+                    <button type="button" class="btn-fav" data-accion="favorito" aria-label="Añadir ${serie.name} a favoritas">♡</button>
+                </div>
+                <div class="tarjeta-serie__cuerpo">
+                    <h2 class="tarjeta-serie__titulo">${serie.name}</h2>
+                    <p class="tarjeta-serie__generos">${generos}</p>
+                    <p class="tarjeta-serie__meta dato">${idioma} · ${duracion}</p>
+                </div>
+            </article>
+        `;
+
+        lista.appendChild(item);
+    });
+
+}
+
+
 
 // TODO: pintarGeneros()
 //  - Sacar todos los géneros sin repetir a partir de los datos
@@ -66,6 +103,18 @@ let ordenActivo = "";
 //  - catch (error) { mostrar mensaje claro en #error }
 //  - finally { ocultar #cargando }
 
+async function iniciar() {
+    try {
+        seriesOriginales = await obtenerSeries();
+        renderizar();
+    } catch (error) {
+        document.querySelector("#error").classList.remove("d-none");
+        document.querySelector("#error-mensaje").textContent = error.message;
+    } finally {
+        document.querySelector("#cargando").classList.add("d-none");
+    };
+};
+
 // ---------- ¿QUÉ VEO HOY? (reto personal) ----------
 // TODO: click en #btn-que-veo → queVeoHoy()
 //  1. Todas mis series guardadas (las 3 listas juntas) → géneros con flatMap.
@@ -81,3 +130,6 @@ let ordenActivo = "";
 // TODO: click con DELEGACIÓN en #modal-listas → closest("[data-lista]") →
 //       dataset.lista → alternarEnLista(nombreLista, serie) →
 //       .en-lista con classList, y volver a pintar() las tarjetas.
+
+iniciar();
+renderizar();

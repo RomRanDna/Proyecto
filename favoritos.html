@@ -29,10 +29,17 @@
           <span class="marca__canal" aria-hidden="true">SA</span>
           SeriesApp
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-          aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        <!-- Botón de tema + botón del menú móvil (igual que en index.html) -->
+        <div class="d-flex align-items-center gap-2 ms-auto ms-md-3 order-md-last">
+          <button type="button" class="btn-tema" id="btn-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+            <span class="btn-tema__icono btn-tema__icono--luna" aria-hidden="true">☾</span>
+            <span class="btn-tema__icono btn-tema__icono--sol" aria-hidden="true">☀</span>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav ms-auto gap-md-3">
             <li class="nav-item">
@@ -93,9 +100,10 @@
       <a href="index.html" class="btn-app btn-app--rojo text-decoration-none">Ir al catálogo</a>
     </div>
 
-    <!-- ===== Rejilla (mismas tarjetas que el catálogo) ===== -->
-    <section id="favoritos" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"
-      aria-label="Series de la lista"></section>
+    <!-- ===== Lista de tarjetas (mismas tarjetas que el catálogo) =====
+         <ul> vacío: JS mete aquí un <li class="col"> por serie de la lista activa. -->
+    <ul id="favoritos" class="lista-series row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"
+      aria-label="Series de la lista"></ul>
 
     <!-- ===== Planificador de maratón (reto personal) =====
          Usa las series de la lista Pendientes.

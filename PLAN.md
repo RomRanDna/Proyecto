@@ -7,10 +7,6 @@ Al acabar cada día: **consola sin errores + commit**.
 
 ## Lunes 30 · Que salgan las tarjetas
 
-**1. Preparar**
-- [ ] Instalar la extensión **Live Server** en VS Code.
-- [ ] Clic derecho en `index.html` → *Open with Live Server*.
-- [ ] Abrir la consola del navegador (F12).
 
 **2. `api.js` · pedir las series**
 - [ ] `async function obtenerSeries()`.
@@ -86,7 +82,6 @@ Al acabar cada día: **consola sin errores + commit**.
 
 **8. Modal**
 - [ ] `abrirModal(serie)`: rellenar `#modal-titulo` y `#modal-cuerpo` (template literal).
-- [ ] `#modal-ver-ficha` → `href = "detalle.html?id=" + serie.id`.
 - [ ] Ocultar `#modal-motivo` (`d-none`).
 - [ ] `bootstrap.Modal.getOrCreateInstance("#modal-detalle").show();`
 - [ ] Botón ♡ Favorita de la modal funciona.
@@ -158,21 +153,13 @@ Al acabar cada día: **consola sin errores + commit**.
 
 ## Viernes 4 · ENTREGA FINAL
 
-**1. `detalle.js` (lo más sencillo)**
-- [ ] `new URLSearchParams(location.search).get("id")`; si no hay id → `#error`.
-- [ ] `fetch` a `https://api.tvmaze.com/shows/${id}` con `try/catch` y `response.ok`.
-- [ ] Desestructurar la serie y rellenar cada `id` del HTML (`textContent`; `summary` con `innerHTML`).
-- [ ] Géneros → `map` a `<li>`.
-- [ ] Quitar `d-none` a `#ficha`; poner `d-none` a `#cargando`.
-- [ ] Botones de listas (`data-lista`) igual que en la modal.
-
-**2. Repaso de requisitos**
+**1. Repaso de requisitos**
 - [ ] 6 métodos de array distintos, al menos 1 mutable a propósito (`sort` sobre copia).
 - [ ] 4 tipos de evento (`input`, `change`, `click`, `keydown`, `submit`).
 - [ ] Spread, desestructuración en un callback, template literals, funciones flecha.
 - [ ] Comentario `// Decisión:` en cada bloque.
 
-**3. README**
+**2. README**
 - [ ] Decisiones técnicas de cada bloque.
 - [ ] Tabla de métodos de array.
 - [ ] Diseño: "qué aporté yo".
@@ -180,12 +167,12 @@ Al acabar cada día: **consola sin errores + commit**.
 - [ ] Uso de IA: dónde sí y dónde NO.
 - [ ] Capturas en la carpeta `img/`.
 
-**4. Entregar**
+**3. Entregar**
 - [ ] Comprimir como `apellido-nombre-seriesapp.zip`.
 - [ ] Descomprimir en otra carpeta y probar que funciona.
 - [ ] Subir a Moodle.
 
-**5. Ensayar la defensa**
+**4. Ensayar la defensa**
 - [ ] Explicar en voz alta: `pintar()`, la delegación, `stopPropagation`, localStorage, el planificador.
 
 **Si no llego:** quitar primero las pausas del planificador. Lo obligatorio siempre va antes que el reto.
