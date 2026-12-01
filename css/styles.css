@@ -1,138 +1,140 @@
 /* =========================================================
-   SeriesApp
-   Estilo: revista de programación de TV ("la parrilla") de papel.
-   Papel crudo, tinta negra, rojo de "en directo" y barras de ajuste.
+   SeriesApp · Estilos propios
+   Estilo: revista de programación de TV en papel.
 
-   1. PALETA Y TIPOGRAFÍA  ← el ÚNICO sitio donde se cambian
+   La maquetación (espacios, flex, rejilla, tamaños de texto…) se hace
+   con clases de Bootstrap en el HTML. Aquí solo queda lo que Bootstrap
+   no tiene: la paleta, las fuentes y los componentes propios.
+
+   1. Paleta y tipografía  ← el ÚNICO sitio donde se cambian
    2. Puente con Bootstrap
-   3. Base
-   4. Navegación + barras de ajuste
-   5. Cabecera de página
-   6. Controles (buscador, géneros, orden)
-   7. Estados (cargando, error, vacío)
-   8. Tarjetas
-   9. Modal
-   10. Panel
-   11. Mis listas (favoritos.html)
-   12. Pie
-   13. Listas propias (.en-lista)
-   14. ¿Qué veo hoy?
-   15. Planificador de maratón
+   3. Utilidades propias (colores y fuentes)
+   4. Base y botones
+   5. Navegación
+   6. Catálogo (chips, estados)
+   7. Tarjetas
+   8. Modal
+   9. Mis listas y planificador
    ========================================================= */
 
 
 /* =========================================================
    1. PALETA Y TIPOGRAFÍA
-   Decisión: variables CSS en :root, porque así toda la app cambia
-   editando solo este bloque (y no colores escritos a mano en cada
-   regla, porque habría que buscarlos y cambiarlos uno a uno).
+   Decisión: variables en :root, porque la paleta se cambia desde un solo
+   sitio (y no colores a mano, porque habría que cambiarlos uno a uno).
    ========================================================= */
 :root {
-  /* Paleta de SeriesApp */
   --color-fondo: #efe8da;        /* papel de revista */
-  --color-superficie: #fbf7ef;   /* tarjetas, modal, paneles */
+  --color-superficie: #fbf7ef;   /* tarjetas, paneles, modal */
   --color-texto: #1a1712;        /* tinta */
   --color-texto-suave: #6b6455;  /* datos secundarios */
-  --color-acento: #d63a24;       /* rojo "en directo": favorita, acción principal */
-  --color-secundario: #2b44b5;   /* azul de tubo: enlaces, filtro activo */
+  --color-acento: #d63a24;       /* rojo "en directo" */
+  --color-secundario: #2b44b5;   /* azul: géneros, filtro activo */
   --color-destacado: #edb431;    /* mostaza: puntuación */
   --color-verde: #3e8e5a;        /* solo para las barras de ajuste */
-  --color-sobre-acento: #ffffff; /* texto encima de rojo/azul */
+  --color-tinta-fija: #1a1712;   /* negro que no cambia con el tema */
+  --color-papel-fijo: #efe8da;   /* claro que no cambia con el tema */
 
-  /* Tipografías */
-  --fuente-titulos: "Anton", Impact, "Arial Narrow", sans-serif;
+  --fuente-titulos: "Anton", Impact, sans-serif;
   --fuente-texto: "IBM Plex Sans", system-ui, sans-serif;
-  --fuente-datos: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-
-  /* Forma */
-  --borde: 2px solid var(--color-texto);
-  --sombra-dura: 5px 5px 0 var(--color-texto);
-  --radio: 0;                    /* esquinas rectas, como papel impreso */
+  --fuente-datos: "IBM Plex Mono", Consolas, monospace;
 }
 
-/* Tema oscuro (para el reto personal): basta con poner
-   data-tema="oscuro" en <html>. Solo se redefinen las variables. */
+/* Modo oscuro: JS pone data-tema="oscuro" en <html>. Solo cambian variables. */
 [data-tema="oscuro"] {
   --color-fondo: #15130f;
   --color-superficie: #221f19;
   --color-texto: #f1eadb;
   --color-texto-suave: #a59d8c;
-  --color-sobre-acento: #ffffff;
 }
 
 
 /* =========================================================
    2. PUENTE CON BOOTSTRAP
-   Bootstrap lee sus propias variables --bs-*; aquí las apunto a
-   mi paleta para que sus componentes también cambien desde arriba.
+   Las clases de Bootstrap (.border, .text-body-secondary, kbd,
+   form-control…) leen estas variables, así que usan mi paleta.
    ========================================================= */
 :root,
 [data-tema="oscuro"] {
   --bs-body-bg: var(--color-fondo);
   --bs-body-color: var(--color-texto);
   --bs-body-font-family: var(--fuente-texto);
+  --bs-emphasis-color: var(--color-texto);
+  --bs-secondary-color: var(--color-texto-suave);   /* .text-body-secondary */
   --bs-link-color: var(--color-secundario);
   --bs-link-color-rgb: 43, 68, 181;
   --bs-link-hover-color: var(--color-acento);
-  --bs-border-color: var(--color-texto);
-  --bs-border-radius: var(--radio);
-  --bs-border-radius-sm: var(--radio);
-  --bs-border-radius-lg: var(--radio);
-  --bs-emphasis-color: var(--color-texto);
-  --bs-secondary-color: var(--color-texto-suave);
-  --bs-focus-ring-color: color-mix(in srgb, var(--color-secundario) 35%, transparent);
+  --bs-border-color: var(--color-texto);            /* .border = 2px de tinta */
+  --bs-border-width: 2px;
+  --bs-border-radius: 0;                            /* esquinas rectas en todo */
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-focus-ring-color: transparent;
 }
 
 
 /* =========================================================
-   3. BASE
+   3. UTILIDADES PROPIAS (las que Bootstrap no tiene con mi paleta)
+   ========================================================= */
+.bg-superficie { background-color: var(--color-superficie); }
+.bg-acento     { background-color: var(--color-acento); color: #fff; }
+.bg-destacado  { background-color: var(--color-destacado); color: var(--color-tinta-fija); }
+.text-acento   { color: var(--color-acento); }
+
+.font-titulo {                   /* Anton: titulares y números grandes */
+  font-family: var(--fuente-titulos);
+  line-height: 1;
+}
+
+.campo-corto { width: 5rem; }    /* inputs de números pequeños */
+
+.dato {                          /* IBM Plex Mono: datos, etiquetas, menús */
+  font-family: var(--fuente-datos);
+  letter-spacing: .05em;
+}
+
+
+/* =========================================================
+   4. BASE Y BOTONES
    ========================================================= */
 body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: var(--fuente-texto);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-main {
-   flex: 1; 
-}
+main { flex: 1; }
 
-h1, h2, h3, .titular {
+h1, h2, h3 {
   font-family: var(--fuente-titulos);
-  font-weight: 400;              /* Anton ya es gruesa de por sí */
+  font-weight: 400;              /* Anton ya es gruesa */
   text-transform: uppercase;
-  letter-spacing: .01em;
   line-height: 1;
 }
 
-.dato {                          /* números, fechas, idiomas */
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  letter-spacing: .02em;
+::selection { background: var(--color-destacado); color: var(--color-tinta-fija); }
+
+:focus-visible { outline: 3px solid var(--color-secundario); outline-offset: 2px; }
+
+/* Campos de formulario de Bootstrap con la sombra dura de la app */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-secundario);
+  box-shadow: 3px 3px 0 var(--color-secundario);
 }
 
-::selection {
-  background: var(--color-destacado);
-  color: #1a1712;
+[data-tema="oscuro"] .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f1eadb' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-secundario);
-  outline-offset: 2px;
-}
-
-/* Botones propios */
+/* Botón propio: borde de tinta y sombra dura */
 .btn-app {
   font-family: var(--fuente-datos);
   font-size: .85rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .04em;
-  border: var(--borde);
-  border-radius: var(--radio);
+  border: 2px solid var(--color-texto);
   background: var(--color-superficie);
   color: var(--color-texto);
   padding: .5rem 1rem;
@@ -140,145 +142,54 @@ h1, h2, h3, .titular {
   transition: transform .12s, box-shadow .12s;
 }
 
-.btn-app:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--color-texto);
-}
+.btn-app:hover  { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-texto); }
+.btn-app:active { transform: translate(3px, 3px);   box-shadow: none; }
 
-.btn-app:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--color-texto);
-}
+.btn-app--rojo { background: var(--color-acento); color: #fff; }
 
-.btn-app--rojo {
-  background: var(--color-acento);
-  color: var(--color-sobre-acento);
-}
+/* Botón de una lista en la que la serie YA está (JS: classList .en-lista) */
+.btn-app.en-lista { background: var(--color-secundario); color: #fff; }
 
 
 /* =========================================================
-   4. NAVEGACIÓN + BARRAS DE AJUSTE
+   5. NAVEGACIÓN
    ========================================================= */
 .nav-app {
-  background: var(--color-texto);
-  --bs-navbar-color: var(--color-fondo);
+  background: var(--color-tinta-fija);
+  --bs-navbar-color: var(--color-papel-fijo);
   --bs-navbar-hover-color: var(--color-destacado);
-  --bs-navbar-active-color: var(--color-fondo);
-  --bs-navbar-toggler-border-color: var(--color-fondo);
-  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23efe8da' stroke-linecap='square' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --bs-navbar-active-color: var(--color-papel-fijo);
+  --bs-navbar-brand-color: var(--color-papel-fijo);
+  --bs-navbar-brand-hover-color: var(--color-papel-fijo);
+  --bs-navbar-toggler-border-color: var(--color-papel-fijo);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23efe8da' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-[data-tema="oscuro"] .nav-app {
-  background: #000;
-  --bs-navbar-color: #f1eadb;
-  --bs-navbar-active-color: #f1eadb;
-  --bs-navbar-toggler-border-color: #f1eadb;
-}
+[data-tema="oscuro"] .nav-app { background: #000; }
 
-.marca {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  font-family: var(--fuente-titulos);
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  color: var(--bs-navbar-active-color);
-}
+.nav-app .nav-link.active { box-shadow: inset 0 -3px 0 var(--color-acento); }
 
-.marca:hover { color: var(--bs-navbar-active-color); }
+/* Botón de tema: el icono lo elige el CSS según el tema */
+.icono-sol { display: none; }
+[data-tema="oscuro"] .icono-luna { display: none; }
+[data-tema="oscuro"] .icono-sol  { display: inline; }
 
-.marca__canal {                  /* el "logo del canal" */
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  background: var(--color-acento);
-  color: var(--color-sobre-acento);
-  font-family: var(--fuente-datos);
-  font-size: .9rem;
-  font-weight: 700;
-}
-
-.nav-app .nav-link {
-  font-family: var(--fuente-datos);
-  font-size: .85rem;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-
-.nav-app .nav-link.active {
-  box-shadow: inset 0 -3px 0 var(--color-acento);
-}
-
-/* Botón de modo claro / oscuro */
-.btn-tema {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  padding: 0;
-  border: 2px solid var(--bs-navbar-color);
-  border-radius: var(--radio);
-  background: transparent;
-  color: var(--bs-navbar-color);
-  font-size: 1.15rem;
-  line-height: 1;
-  transition: background-color .12s, color .12s;
-}
-
-.btn-tema:hover {
-  background: var(--color-destacado);
-  border-color: var(--color-destacado);
-  color: #1a1712;
-}
-
-/* El icono se elige solo con CSS según el tema:
-   modo claro → se ve la luna (pasar a oscuro)
-   modo oscuro → se ve el sol (pasar a claro) */
-.btn-tema__icono--sol { display: none; }
-[data-tema="oscuro"] .btn-tema__icono--luna { display: none; }
-[data-tema="oscuro"] .btn-tema__icono--sol { display: inline; }
-
-/* En modo oscuro, la flecha del <select> de Bootstrap pasa a clara */
-[data-tema="oscuro"] .form-select {
-  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f1eadb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
-}
-
-/* Barras de ajuste de color bajo la barra de navegación */
+/* Barras de ajuste de color bajo la navegación */
 .barras-ajuste {
   height: 8px;
+  border-bottom: 2px solid var(--color-texto);
   background: linear-gradient(90deg,
-    var(--color-fondo) 0 14.28%,
-    var(--color-destacado) 0 28.56%,
-    var(--color-verde) 0 42.84%,
-    var(--color-secundario) 0 57.12%,
-    var(--color-acento) 0 71.4%,
-    var(--color-texto-suave) 0 85.68%,
+    var(--color-fondo) 0 14.28%, var(--color-destacado) 0 28.56%,
+    var(--color-verde) 0 42.84%, var(--color-secundario) 0 57.12%,
+    var(--color-acento) 0 71.4%, var(--color-texto-suave) 0 85.68%,
     var(--color-texto) 0 100%);
-  border-bottom: var(--borde);
 }
 
+/* Título grande de cada página (el único <h1>) */
+.titulo-pagina { font-size: clamp(2.8rem, 9vw, 6rem); }
 
-/* =========================================================
-   5. CABECERA DE PÁGINA
-   ========================================================= */
-.cabecera {
-  border-bottom: var(--borde);
-  padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.cabecera__antetitulo {
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--color-acento);
-  margin-bottom: .25rem;
-}
-
-.cabecera__antetitulo::before {  /* punto de "en directo" */
+/* Punto rojo parpadeante de "en directo" delante del antetítulo */
+.en-directo::before {
   content: "";
   display: inline-block;
   width: .55em;
@@ -289,213 +200,87 @@ h1, h2, h3, .titular {
   animation: parpadeo 1.6s steps(2) infinite;
 }
 
-.cabecera__titulo {
-  font-size: clamp(2.8rem, 9vw, 6rem);
-  margin: 0;
-}
-
-.cabecera__bajada {
-  max-width: 46ch;
-  color: var(--color-texto-suave);
-  margin: .75rem 0 0;
-}
-
-@keyframes parpadeo {
-  50% { opacity: .15; }
-}
+@keyframes parpadeo { 50% { opacity: .15; } }
 
 
 /* =========================================================
-   6. CONTROLES
+   6. CATÁLOGO
    ========================================================= */
-.controles {
-  border: var(--borde);
-  background: var(--color-superficie);
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+
+/* Banner "¿Qué veo hoy?" */
+.que-veo {
+  background: var(--color-tinta-fija);
+  color: var(--color-papel-fijo);
+  border-left: 12px solid var(--color-destacado) !important;
 }
 
-.controles .form-label {
-  font-family: var(--fuente-datos);
-  font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  margin-bottom: .3rem;
-}
+[data-tema="oscuro"] .que-veo { background: #000; }
 
-.controles .form-control,
-.controles .form-select {
-  border: var(--borde);
-  border-radius: var(--radio);
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: var(--fuente-texto);
-}
+.que-veo .btn-app { border-color: var(--color-papel-fijo); box-shadow: 3px 3px 0 var(--color-destacado); }
 
-.controles .form-control:focus,
-.controles .form-select:focus {
-  border-color: var(--color-secundario);
-  box-shadow: 3px 3px 0 var(--color-secundario);
-}
-
-.atajo {                         /* pista de teclado: <kbd>Esc</kbd> */
-  font-family: var(--fuente-datos);
-  font-size: .7rem;
-  color: var(--color-texto-suave);
-}
-
-.atajo kbd {
-  background: var(--color-texto);
-  color: var(--color-fondo);
-  border-radius: 0;
-  font-size: .7rem;
-  padding: .05rem .35rem;
-}
-
-/* Chips de género (los genera JS dentro de #filtro-generos) */
-.generos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-}
-
+/* Chips de género (JS: classList .activo en el elegido) */
 .chip-genero {
   font-family: var(--fuente-datos);
   font-size: .75rem;
   text-transform: uppercase;
-  letter-spacing: .04em;
   border: 1.5px solid var(--color-texto);
   background: transparent;
   color: var(--color-texto);
   padding: .2rem .6rem;
-  border-radius: var(--radio);
-  transition: background-color .12s, color .12s;
 }
 
-.chip-genero:hover {
-  background: var(--color-texto);
-  color: var(--color-fondo);
-}
+.chip-genero:hover  { background: var(--color-texto); color: var(--color-fondo); }
+.chip-genero.activo { background: var(--color-secundario); border-color: var(--color-secundario); color: #fff; }
 
-/* Filtro activo: JS le pone/quita .activo con classList */
-.chip-genero.activo {
-  background: var(--color-secundario);
-  border-color: var(--color-secundario);
-  color: var(--color-sobre-acento);
-}
-
-.contador {                      /* "48 series en antena" */
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--color-texto-suave);
-  margin-bottom: 1rem;
-}
-
-
-/* =========================================================
-   7. ESTADOS
-   ========================================================= */
-
-/* Cargando: barras de ajuste que suben y bajan */
+/* Cargando: barras de señal que suben y bajan */
 .sintonizando {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 4rem 0;
-}
-
-.sintonizando__barras {
   display: flex;
   align-items: flex-end;
   gap: 4px;
   height: 48px;
 }
 
-.sintonizando__barras span {
+.sintonizando span {
   width: 12px;
-  height: 100%;
+  height: 100%;                  /* sin esto las barras miden 0 y no se ven */
+  transform-origin: bottom;
   animation: senal 1s ease-in-out infinite;
 }
 
-.sintonizando__barras span:nth-child(1) { background: var(--color-destacado); animation-delay: 0s; }
-.sintonizando__barras span:nth-child(2) { background: var(--color-verde);     animation-delay: .1s; }
-.sintonizando__barras span:nth-child(3) { background: var(--color-secundario); animation-delay: .2s; }
-.sintonizando__barras span:nth-child(4) { background: var(--color-acento);    animation-delay: .3s; }
-.sintonizando__barras span:nth-child(5) { background: var(--color-texto);     animation-delay: .4s; }
-
-.sintonizando__texto {
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  text-transform: uppercase;
-  letter-spacing: .15em;
-}
+.sintonizando span:nth-child(1) { background: var(--color-destacado); }
+.sintonizando span:nth-child(2) { background: var(--color-verde);      animation-delay: .1s; }
+.sintonizando span:nth-child(3) { background: var(--color-secundario); animation-delay: .2s; }
+.sintonizando span:nth-child(4) { background: var(--color-acento);     animation-delay: .3s; }
+.sintonizando span:nth-child(5) { background: var(--color-texto);      animation-delay: .4s; }
 
 @keyframes senal {
   0%, 100% { transform: scaleY(.25); }
   50%      { transform: scaleY(1); }
 }
 
-.sintonizando__barras span { transform-origin: bottom; }
-
-/* Error: "Sin señal" */
+/* Error "Sin señal": líneas de televisión antigua de fondo */
 .sin-senal {
-  border: var(--borde);
   background:
     repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--color-texto) 6%, transparent) 3px 4px),
     var(--color-superficie);
-  padding: 2.5rem 1.5rem;
-  text-align: center;
-  margin: 2rem 0;
 }
 
-.sin-senal__titulo {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  color: var(--color-acento);
-  margin-bottom: .5rem;
-}
-
-.sin-senal__texto {
-  max-width: 50ch;
-  margin: 0 auto 1.25rem;
-}
-
-/* Vacío (sin resultados / sin favoritas) */
-.vacio {
-  border: 2px dashed var(--color-texto-suave);
-  padding: 2.5rem 1.5rem;
-  text-align: center;
-  color: var(--color-texto-suave);
-}
-
-.vacio__titulo {
-  font-size: 2rem;
-  color: var(--color-texto);
-}
+/* Lista vacía: borde discontinuo (Bootstrap no tiene borde discontinuo) */
+.vacio { border: 2px dashed var(--color-texto-suave); }
 
 
 /* =========================================================
-   8. TARJETAS
-   Estructura que genera crearTarjeta() en tarjetas.js
-   (ver el ejemplo comentado en index.html).
+   7. TARJETAS
+   (el HTML lo genera el JS: ver el ejemplo en index.html)
    ========================================================= */
-
-/* <ul> de tarjetas: sin viñetas ni sangría, para que solo
-   cuente la rejilla de Bootstrap (row / col) */
-.lista-series {
-  list-style: none;
-  padding-left: 0;
-}
+.lista-series { list-style: none; padding-left: 0; }
 
 .tarjeta-serie {
-  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
   background: var(--color-superficie);
-  border: var(--borde);
+  border: 2px solid var(--color-texto);
   cursor: pointer;
   transition: transform .15s, box-shadow .15s;
 }
@@ -503,199 +288,123 @@ h1, h2, h3, .titular {
 .tarjeta-serie:hover,
 .tarjeta-serie:focus-visible {
   transform: translate(-3px, -3px);
-  box-shadow: var(--sombra-dura);
+  box-shadow: 5px 5px 0 var(--color-texto);
 }
 
 .tarjeta-serie__poster {
   position: relative;
   aspect-ratio: 210 / 295;       /* proporción de image.medium */
-  border-bottom: var(--borde);
-  background: var(--color-texto);
-  overflow: hidden;
+  border-bottom: 2px solid var(--color-texto);
+  background: var(--color-tinta-fija);
 }
 
 .tarjeta-serie__poster img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
-  filter: saturate(.85) contrast(1.05);
-  transition: filter .2s;
+  object-fit: cover;
+  filter: saturate(.85);
 }
 
-.tarjeta-serie:hover .tarjeta-serie__poster img { filter: none; }
+.tarjeta-serie:hover img { filter: none; }
 
-/* Puntuación: etiqueta de "canal" arriba a la derecha */
+/* Puntuación: arriba a la derecha, en amarillo */
 .tarjeta-serie__nota {
   position: absolute;
   top: .5rem;
   right: .5rem;
-  background: var(--color-destacado);
-  color: #1a1712;
-  border: var(--borde);
-  border-color: #1a1712;
-  font-family: var(--fuente-datos);
-  font-weight: 700;
-  font-size: .8rem;
   padding: .1rem .4rem;
+  background: var(--color-destacado);
+  color: var(--color-tinta-fija);
+  border: 2px solid var(--color-tinta-fija);
+  font-family: var(--fuente-datos);
+  font-size: .8rem;
+  font-weight: 700;
 }
 
-.tarjeta-serie__nota--vacia {    /* rating.average === null */
-  background: var(--color-superficie);
-  color: var(--color-texto-suave);
-}
-
-/* Botón de favorito (data-accion="favorito") */
+/* Favorito: arriba a la izquierda */
 .btn-fav {
   position: absolute;
   top: .5rem;
   left: .5rem;
-  display: grid;
-  place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
-  border: 2px solid #1a1712;
+  border: 2px solid var(--color-tinta-fija);
   background: #fbf7ef;
-  color: #1a1712;
+  color: var(--color-tinta-fija);
   font-size: 1.1rem;
-  line-height: 1;
-  transition: transform .12s, background-color .12s;
 }
 
-.btn-fav:hover { transform: scale(1.08); }
-
 .tarjeta-serie__cuerpo {
-  padding: .75rem .85rem .9rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: .3rem;
-  flex: 1;
+  padding: .75rem .85rem .9rem;
 }
 
-.tarjeta-serie__titulo {
-  font-size: 1.35rem;
-  margin: 0;
-}
+.tarjeta-serie__titulo { font-size: 1.35rem; margin: 0; }
 
 .tarjeta-serie__generos {
+  margin: 0;
   font-family: var(--fuente-datos);
   font-size: .72rem;
   text-transform: uppercase;
-  letter-spacing: .03em;
   color: var(--color-secundario);
-  margin: 0;
 }
 
 .tarjeta-serie__meta {
-  margin: auto 0 0;              /* empuja la meta al fondo de la tarjeta */
+  margin: auto 0 0;              /* empuja la línea al fondo de la tarjeta */
   padding-top: .4rem;
   border-top: 1px dashed var(--color-texto-suave);
   color: var(--color-texto-suave);
+  font-size: .8rem;
 }
 
-/* Estado favorita: JS pone .es-favorita en .tarjeta-serie con classList */
-.es-favorita {
-  border-color: var(--color-acento);
-  box-shadow: inset 0 6px 0 var(--color-acento);
-}
-
-.es-favorita .btn-fav,
-.btn-fav.es-favorita {
-  background: var(--color-acento);
-  border-color: var(--color-acento);
-  color: var(--color-sobre-acento);
-}
+/* Favorita (JS: classList .favorita en la tarjeta) */
+.favorita { border-color: var(--color-acento); box-shadow: inset 0 6px 0 var(--color-acento); }
+.favorita .btn-fav { background: var(--color-acento); border-color: var(--color-acento); color: #fff; }
 
 
 /* =========================================================
-   9. MODAL (contenido generado desde JS)
+   8. MODAL (el contenido lo genera el JS)
    ========================================================= */
 .modal-app {
   --bs-modal-bg: var(--color-superficie);
-  --bs-modal-color: var(--color-texto);
   --bs-modal-border-color: var(--color-texto);
   --bs-modal-border-width: 2px;
-  --bs-modal-border-radius: 0;
-  --bs-modal-inner-border-radius: 0;
   --bs-modal-header-border-color: var(--color-texto);
   --bs-modal-footer-border-color: var(--color-texto);
 }
 
 .modal-app .modal-content { box-shadow: 8px 8px 0 var(--color-acento); }
 
-.modal-app .modal-title {
-  font-family: var(--fuente-titulos);
-  text-transform: uppercase;
-  font-size: 1.8rem;
-}
-
 [data-tema="oscuro"] .modal-app .btn-close { filter: invert(1); }
 
-/* Clases que puedes usar dentro de #modal-cuerpo */
-.modal-serie__poster {
-  width: 100%;
-  border: var(--borde);
-}
-
-.modal-serie__resumen {
-  font-size: .95rem;
-  line-height: 1.6;
-}
-
-.modal-serie__resumen p:last-child { margin-bottom: 0; }
-
-.ficha {                         /* <dl class="ficha"> dentro de la modal */
+/* <dl class="ficha"> con los datos de la serie */
+.ficha {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: .35rem 1rem;
-  margin: 1rem 0 0;
   font-family: var(--fuente-datos);
   font-size: .8rem;
 }
 
-.ficha dt {
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--color-texto-suave);
-  font-weight: 400;
-}
-
+.ficha dt { color: var(--color-texto-suave); font-weight: 400; text-transform: uppercase; }
 .ficha dd { margin: 0; }
 
 
 /* =========================================================
-   10. PANEL (caja de resultado del planificador)
+   9. MIS LISTAS Y PLANIFICADOR (favoritos.html)
    ========================================================= */
-.panel {                         /* caja con borde y fondo de superficie */
-  border: var(--borde);
-  background: var(--color-superficie);
-  padding: 1.25rem;
-}
 
-.panel__titulo {
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-}
-
-
-/* =========================================================
-   11. MIS LISTAS (favoritos.html)
-   ========================================================= */
-.pestanas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  border-bottom: var(--borde);
-  margin-bottom: 1.5rem;
-}
-
+/* Pestañas (JS: classList .activa en la elegida) */
 .pestana {
   font-family: var(--fuente-datos);
   font-size: .8rem;
   text-transform: uppercase;
-  letter-spacing: .06em;
-  border: var(--borde);
+  border: 2px solid var(--color-texto);
   border-bottom: 0;
   margin-right: -2px;            /* bordes compartidos */
   background: var(--color-superficie);
@@ -703,202 +412,12 @@ h1, h2, h3, .titular {
   padding: .55rem 1rem;
 }
 
-.pestana:hover { background: var(--color-fondo); }
+.pestana.activa { background: var(--color-texto); color: var(--color-fondo); }
 
-/* Lista activa: JS le pone/quita .activa con classList */
-.pestana.activa {
-  background: var(--color-texto);
-  color: var(--color-fondo);
-}
+/* Separador doble antes del planificador */
+.planificador { border-top: 6px double var(--color-texto); }
 
-.pestana__num {
-  display: inline-block;
-  min-width: 1.5em;
-  margin-left: .35rem;
-  padding: 0 .3rem;
-  background: var(--color-acento);
-  color: var(--color-sobre-acento);
-  text-align: center;
-}
-
-.marcador {                      /* cajas de estadísticas */
-  border: var(--borde);
-  background: var(--color-superficie);
-  padding: 1rem 1.25rem;
-  height: 100%;
-}
-
-.marcador__etiqueta {
-  font-family: var(--fuente-datos);
-  font-size: .72rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--color-texto-suave);
-  margin: 0 0 .25rem;
-}
-
-.marcador__valor {
-  font-family: var(--fuente-titulos);
-  font-size: 2.6rem;
-  line-height: 1;
-  margin: 0;
-}
-
-.marcador--rojo {
-  background: var(--color-acento);
-  border-color: var(--color-acento);
-  color: var(--color-sobre-acento);
-}
-
-.marcador--rojo .marcador__etiqueta { color: inherit; opacity: .85; }
-
-
-/* =========================================================
-   12. PIE
-   ========================================================= */
-.pie {
-  border-top: var(--borde);
-  margin-top: 3rem;
-  padding: 1.25rem 0;
-  font-family: var(--fuente-datos);
-  font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--color-texto-suave);
-}
-
-
-/* =========================================================
-   13. LISTAS PROPIAS: botón cuando la serie YA está en esa lista
-   JS le pone/quita .en-lista con classList (botones de la modal).
-   ========================================================= */
-.btn-app.en-lista {
-  background: var(--color-secundario);
-  border-color: var(--color-texto);
-  color: var(--color-sobre-acento);
-}
-
-
-/* =========================================================
-   14. ¿QUÉ VEO HOY? (index.html)
-   ========================================================= */
-.que-veo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--color-texto);
-  color: var(--color-fondo);
-  border: var(--borde);
-  /* franja de barras de ajuste a la izquierda */
-  border-left: 12px solid var(--color-destacado);
-}
-
-[data-tema="oscuro"] .que-veo {
-  background: #000;
-  color: #f1eadb;
-}
-
-.que-veo__titulo {
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  margin: 0 0 .25rem;
-}
-
-.que-veo__texto {
-  font-size: .9rem;
-  opacity: .8;
-}
-
-.que-veo__boton {
-  border-color: var(--color-fondo);
-  box-shadow: 3px 3px 0 var(--color-destacado);
-}
-
-.que-veo__boton:hover { box-shadow: 4px 4px 0 var(--color-destacado); }
-
-/* Motivo de la recomendación, dentro de la modal */
-.modal-motivo {
-  margin: 0;
-  padding: .5rem 1rem;
-  background: var(--color-destacado);
-  color: #1a1712;
-  border-bottom: var(--borde);
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-
-
-/* =========================================================
-   15. PLANIFICADOR DE MARATÓN (favoritos.html)
-   ========================================================= */
-.planificador {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 6px double var(--color-texto);
-}
-
-.planificador__cabecera { margin-bottom: 1.5rem; }
-
-.planificador__titulo {
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  margin-bottom: .4rem;
-}
-
-.planificador__form fieldset { min-width: 0; }
-
-.planificador__paso {               /* <legend> con número de paso */
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  margin-bottom: .75rem;
-}
-
-.planificador__paso > span:first-child {
-  display: grid;
-  place-items: center;
-  width: 1.7rem;
-  height: 1.7rem;
-  background: var(--color-acento);
-  color: var(--color-sobre-acento);
-  font-weight: 700;
-}
-
-/* Campos sueltos (fuera de .controles) con el mismo aspecto */
-.campo-app,
-.fila-maraton__episodios {
-  border: var(--borde);
-  border-radius: var(--radio);
-  background-color: var(--color-superficie);
-  color: var(--color-texto);
-  font-family: var(--fuente-datos);
-}
-
-.campo-app:focus,
-.fila-maraton__episodios:focus {
-  border-color: var(--color-secundario);
-  box-shadow: 3px 3px 0 var(--color-secundario);
-  background-color: var(--color-superficie);
-  color: var(--color-texto);
-}
-
-#maraton-inicio { max-width: 10rem; }
-
-/* Filas de series: checkbox · nombre · nº de episodios */
-.filas-maraton {
-  border: var(--borde);
-  background: var(--color-superficie);
-}
-
+/* Filas de series del planificador (las genera el JS) */
 .filas-maraton:empty { display: none; }
 
 .fila-maraton {
@@ -911,48 +430,13 @@ h1, h2, h3, .titular {
 
 .fila-maraton + .fila-maraton { border-top: 1px dashed var(--color-texto-suave); }
 
-.fila-maraton .form-check-input {
-  margin: 0;
-  width: 1.2rem;
-  height: 1.2rem;
-  border: 2px solid var(--color-texto);
-  border-radius: 0;
-  background-color: var(--color-superficie);
-}
+.form-check-input:checked { background-color: var(--color-acento); border-color: var(--color-acento); }
 
-.fila-maraton .form-check-input:checked {
-  background-color: var(--color-acento);
-  border-color: var(--color-acento);
-}
+/* Serie desmarcada: se apaga */
+.fila-maraton:has(.form-check-input:not(:checked)) label,
+.fila-maraton:has(.form-check-input:not(:checked)) input[type="number"] { opacity: .45; }
 
-.fila-maraton__nombre {
-  font-weight: 500;
-  cursor: pointer;
-}
-
-/* Serie desmarcada: JS no la cuenta; visualmente se apaga */
-.fila-maraton:has(.form-check-input:not(:checked)) .fila-maraton__nombre,
-.fila-maraton:has(.form-check-input:not(:checked)) .fila-maraton__episodios {
-  opacity: .45;
-}
-
-.planificador__resultado { height: 100%; }
-
-.planificador__resultado .marcador__valor {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  white-space: nowrap;           /* "4 h 28 min" en una sola línea */
-}
-
-.text-rojo { color: var(--color-acento); }
-
-/* Horario: lista con la hora a la izquierda, como una parrilla de TV */
-.horario {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-top: var(--borde);
-}
-
+/* Horario: hora a la izquierda, como una parrilla de TV */
 .horario li {
   display: flex;
   gap: .4rem;
@@ -962,33 +446,17 @@ h1, h2, h3, .titular {
 }
 
 .horario time {
-  flex: 0 0 3.6rem;              /* columna fija para la hora */
+  flex: 0 0 3.6rem;
   font-family: var(--fuente-datos);
   font-weight: 700;
   color: var(--color-acento);
 }
 
-.horario__pausa {
-  color: var(--color-texto-suave);
-  font-style: italic;
-}
-
-.horario__pausa time { color: var(--color-texto-suave); }
-
-.horario li.horario__vacio {
-  display: block;
-  color: var(--color-texto-suave);
-  font-size: .9rem;
-  border-bottom: 0;
-}
+.horario .horario__pausa,
+.horario .horario__pausa time { color: var(--color-texto-suave); font-style: italic; }
 
 
-/* =========================================================
-   Accesibilidad: menos movimiento si el usuario lo pide
-   ========================================================= */
+/* Menos movimiento si el usuario lo pide en su sistema */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

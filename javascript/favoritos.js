@@ -3,7 +3,10 @@
 // =========================================================
 
 // ---------- ESTADO ----------
-// TODO: let favoritos = leerFavoritos();
+
+let favoritos = leerFavoritos();
+
+const lista = document.querySelector("#favoritos");
 
 // ---------- PINTAR ----------
 // TODO: pintarFavoritos()
@@ -13,9 +16,37 @@
 //  - #media-favoritas → media de rating.average
 //      (pista: reduce; cuidado con las que tienen rating null y con dividir entre 0)
 
+
+function renderizar() {
+
+    if (favoritos.length === 0) {
+        document.querySelector("#sin-favoritas").classList.toggle("d-none");
+    }
+
+    lista.innerHTML = "";
+
+    favoritos.forEach(serie => {    
+
+        lista.appendChild(crearTarjeta(serie));
+
+    });
+
+}
+
 // ---------- EVENTOS ----------
 // TODO: "click" con delegación en #favoritos → quitar favorita
 //       → guardar → volver a pintar.
+
+lista.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-accion='favorito']");
+    if (btn === null) return;
+
+    const tarjeta = btn.closest(".tarjeta-serie");
+    tarjeta.classList.toggle("favorita");
+    renderizar();
+
+})
+
 
 // ---------- PESTAÑAS DE LISTAS ----------
 // TODO: click con DELEGACIÓN en #pestanas → dataset.lista → listaActiva →

@@ -1,95 +1,71 @@
 # Plan hasta el viernes
 
-Marca cada paso con `[x]` cuando lo termines.
+Aquí solo está **lo que falta**. Cuando termines algo, bórralo.
 Al acabar cada día: **consola sin errores + commit**.
 
----
-
-## Lunes 30 · Que salgan las tarjetas
-
-
-**2. `api.js` · pedir las series**
-- [ ] `async function obtenerSeries()`.
-- [ ] `const respuesta = await fetch(URL_API);`
-- [ ] Si `!respuesta.ok` → `throw new Error("...")`.
-- [ ] `return await respuesta.json();`
-- [ ] Comentario `// Decisión: async/await, porque … (y no .then(), porque …)`.
-
-**3. `catalogo.js` · arrancar**
-- [ ] `async function iniciar()` con `try / catch / finally`:
-  - `try` → `seriesOriginales = await obtenerSeries();` y `pintar();`
-  - `catch` → quitar `d-none` a `#error`.
-  - `finally` → poner `d-none` a `#cargando`.
-- [ ] Llamar a `iniciar();` al final del archivo.
-- [ ] Comprobar: escribir `seriesOriginales` en la consola → ~240 series.
-
-**4. `tarjetas.js` · la tarjeta**
-- [ ] `function crearTarjeta(serie)` que devuelve el HTML del ejemplo de `index.html` con un template literal.
-- [ ] Si `image` es `null` → imagen por defecto.
-- [ ] Si `rating.average` es `null` → "–".
-
-**5. `catalogo.js` · pintar**
-- [ ] `function pintar()` → `catalogo.innerHTML = seriesOriginales.map(crearTarjeta).join("");`
-- [ ] Escribir el número de series en `#contador-series`.
-- [ ] Comprobar: salen las tarjetas.
-
-**6. `storage.js` · decidir**
-- [ ] Escribir en el comentario `// Decisión:` que guardo `{ favoritas: [], pendientes: [], vistas: [] }`.
-- [ ] De cada serie: `id, name, image, genres, rating, averageRuntime`.
-
-**7. Commit** · "Catálogo carga series de la API"
+> La función que pinta las tarjetas se llama `renderizar()` en las dos páginas.
 
 ---
 
 ## Martes 1 · ENTREGA: catálogo
 
-**1. Buscar**
-- [ ] `input` en `#buscador` → guardar el texto en `textoBusqueda` → `pintar()`.
-- [ ] Función `obtenerSeriesVisibles()` que hace `filter` por nombre (`toLowerCase` + `includes`).
-- [ ] `pintar()` ahora usa `obtenerSeriesVisibles()` en vez de `seriesOriginales`.
+**0. Arreglar antes de seguir**
+- [ ] `tarjetas.js`, línea 13: el separador `" ·   "` tiene espacios de más a la derecha (deja `" · "`).
+- [ ] `tarjetas.js`, línea 27: valor por defecto para `serie.language` (opcional).
+- [ ] `favoritos.js` da error en la consola (**−0,5**). Si hoy no da tiempo, comenta (`//`) su código. Ver "Fallos de `favoritos.js`" al final.
+- [ ] `generoActivo` empieza en `"Todos"`, pero el chip "Todos" tiene `data-genero=""`. Usa `""` en el JS.
 
-**2. Géneros**
+**1. `storage.js` · decidir**
+- [ ] Comentario `// Decisión:` → guardo `{ favoritas: [], pendientes: [], vistas: [] }`.
+- [ ] De cada serie: `id, name, image, genres, rating, averageRuntime`.
+
+**2. Buscar**
+- [ ] `input` en `#buscador` → guardar el texto en `textoBusqueda` → `renderizar()`.
+- [ ] En `obtenerSeriesVisibles()`: `filter` por nombre (`toLowerCase` + `includes`).
+- [ ] Ahora `seriesVisibles = seriesOriginales;` **no es una copia** (apuntan al mismo array). Con `filter` ya devuelve uno nuevo; antes de ordenar usa `[...array]`.
+
+**3. Géneros**
 - [ ] `pintarGeneros()`: géneros sin repetir → `flatMap` + `new Set` → un botón `.chip-genero` con `data-genero` por cada uno.
 - [ ] `click` con **delegación** en `#filtro-generos` → `closest(".chip-genero")` → `dataset.genero`.
-- [ ] Mover la clase `.activo` con `classList` → `pintar()`.
+- [ ] Mover la clase `.activo` con `classList` → `renderizar()`.
 - [ ] En `obtenerSeriesVisibles()`: `filter` por género (`genres.includes(generoActivo)`).
 
-**3. Ordenar**
-- [ ] `change` en `#orden` → `ordenActivo` → `pintar()`.
+**4. Ordenar**
+- [ ] `change` en `#orden` → `ordenActivo` → `renderizar()`.
 - [ ] `sort` **sobre una copia** (`[...lista]`), nunca sobre `seriesOriginales`.
   - nombre → `localeCompare`
   - puntuación → `(b.rating.average ?? 0) - (a.rating.average ?? 0)`
   - estreno → comparar `premiered`
 - [ ] Comentario `// Decisión:` explicando por qué `sort` es mutable y por qué copias.
 
-**4. Teclado**
-- [ ] `keydown` en `#buscador`: si `event.key === "Escape"` → vaciar el buscador y `pintar()`.
+**5. Teclado**
+- [ ] `keydown` en `#buscador`: si `event.key === "Escape"` → vaciar el buscador y `renderizar()`.
 
-**5. Lista vacía**
+**6. Lista vacía**
 - [ ] Si no hay resultados → quitar `d-none` a `#sin-resultados`; si hay, ponérselo.
 
-**6. Favoritas básicas (`storage.js`)**
+**7. Favoritas (`storage.js`)**
 - [ ] `leerListas()` → `JSON.parse(localStorage.getItem(...))`, y si es `null` devolver el objeto vacío.
 - [ ] `guardarListas(listas)` → `localStorage.setItem(..., JSON.stringify(listas))`.
 - [ ] `estaEnLista(nombre, id)` → `some`.
 - [ ] `alternarEnLista(nombre, serie)` → quitar con `filter` o añadir con `[...lista, serie]`.
-- [ ] En `crearTarjeta`: si es favorita → clase `es-favorita` y ♥.
+- [ ] En `crearTarjeta`: si es favorita → `classList.add("favorita")` y ♥.
 
-**7. Clic en el catálogo (delegación)**
-- [ ] `click` en `#catalogo`.
-- [ ] Si `closest("[data-accion='favorito']")` → `stopPropagation()`, alternar favorita, `pintar()`, y nada más.
-- [ ] Si no, `closest("[data-id]")` → `dataset.id` → `find` → `abrirModal(serie)`.
+**8. Clic en el catálogo (delegación, `catalogo.js` líneas 83-100)** · ya empezado
+- [ ] Favorito: ahora hace `classList.toggle("favorita")` directo en la tarjeta → **se pierde** en cuanto se llama a `renderizar()` (al buscar/filtrar) o al recargar. Cuando exista `storage.js`: `alternarEnLista("favoritas", serie)` + `renderizar()`, y que `crearTarjeta` ponga la clase.
+- [ ] Línea 96-97: `dataset.id` es texto y comparas con `==` (funciona porque convierte el tipo). Mejor `Number(tarjeta.dataset.id)` y `===`.
+- [ ] Línea 97: `tarjetaEncontrada` no se usa todavía → llamar a `abrirModal(...)` con ella (y el nombre: es una **serie**, no una tarjeta).
+- [ ] Comentario `// Decisión:` de la delegación (el hueco con `…` está encima).
 
-**8. Modal**
+**9. Modal**
 - [ ] `abrirModal(serie)`: rellenar `#modal-titulo` y `#modal-cuerpo` (template literal).
 - [ ] Ocultar `#modal-motivo` (`d-none`).
 - [ ] `bootstrap.Modal.getOrCreateInstance("#modal-detalle").show();`
 - [ ] Botón ♡ Favorita de la modal funciona.
 
-**9. Revisar y entregar**
+**10. Revisar y entregar**
 - [ ] Probar en móvil (F12 → icono de móvil).
-- [ ] Consola sin errores.
-- [ ] Comentarios `// Decisión:` en cada bloque.
+- [ ] Consola sin errores (también en `favoritos.html`).
 - [ ] Commit + entregar.
 
 ---
@@ -98,19 +74,19 @@ Al acabar cada día: **consola sin errores + commit**.
 
 **1. Botones de listas en la modal**
 - [ ] `click` con **delegación** en `#modal-listas` → `closest("[data-lista]")` → `dataset.lista`.
-- [ ] `alternarEnLista(...)` → poner/quitar `.en-lista` → `pintar()`.
+- [ ] `alternarEnLista(...)` → poner/quitar `.en-lista` → `renderizar()`.
 - [ ] Al abrir la modal, marcar con `.en-lista` las listas en las que ya está.
 
 **2. `favoritos.js` · Mis listas**
 - [ ] `let listas = leerListas();` y `let listaActiva = "favoritas";`
-- [ ] `pintarFavoritos()`:
-  - tarjetas de `listas[listaActiva]` con `map` + `crearTarjeta`
+- [ ] `renderizar()`:
+  - tarjetas de `listas[listaActiva]` con `crearTarjeta`
   - si está vacía → quitar `d-none` a `#sin-favoritas`
   - `#total-favoritas` → `length`
   - `#media-favoritas` → `reduce` (cuidado con `null` y con dividir entre 0) → `toFixed(1)`
   - `#num-favoritas`, `#num-pendientes`, `#num-vistas`
-- [ ] Pestañas: `click` con delegación en `#pestanas` → `dataset.lista` → mover `.activa` → `pintarFavoritos()`.
-- [ ] Quitar una serie: `click` con delegación en `#favoritos` → `alternarEnLista` → `pintarFavoritos()`.
+- [ ] Pestañas: `click` con delegación en `#pestanas` → `dataset.lista` → mover `.activa` → `renderizar()`.
+- [ ] Quitar una serie: `click` con delegación en `#favoritos` → `alternarEnLista` → `renderizar()`.
 - [ ] Comprobar: recargar la página y las listas siguen ahí.
 
 **3. ¿Qué veo hoy? (`catalogo.js`)**
@@ -156,7 +132,7 @@ Al acabar cada día: **consola sin errores + commit**.
 **1. Repaso de requisitos**
 - [ ] 6 métodos de array distintos, al menos 1 mutable a propósito (`sort` sobre copia).
 - [ ] 4 tipos de evento (`input`, `change`, `click`, `keydown`, `submit`).
-- [ ] Spread, desestructuración en un callback, template literals, funciones flecha.
+- [ ] Spread, **desestructuración en un callback** (`series.forEach(({ id, name }) => …)`), template literals, funciones flecha.
 - [ ] Comentario `// Decisión:` en cada bloque.
 
 **2. README**
@@ -173,6 +149,14 @@ Al acabar cada día: **consola sin errores + commit**.
 - [ ] Subir a Moodle.
 
 **4. Ensayar la defensa**
-- [ ] Explicar en voz alta: `pintar()`, la delegación, `stopPropagation`, localStorage, el planificador.
+- [ ] Explicar en voz alta: `renderizar()`, la delegación, `stopPropagation`, localStorage, el planificador.
 
 **Si no llego:** quitar primero las pausas del planificador. Lo obligatorio siempre va antes que el reto.
+
+---
+
+# Fallos de `favoritos.js` (ahora da error al abrir `favoritos.html`)
+1. **Línea 7:** `leerFavoritos()` no existe (`storage.js` está vacío) → *"leerFavoritos is not defined"* y se para todo el archivo.
+2. **Línea 9:** `querySelector(".favoritos")` busca una **clase**, pero en el HTML es un **id**: tiene que ser `"#favoritos"`.
+3. **Líneas 40-42:** haces `classList.toggle("favorita")` y justo después `renderizar()`, que **vuelve a crear todas las tarjetas** → el toggle se borra al instante. En Mis listas, pulsar el ♥ debe **quitar la serie de la lista** (`alternarEnLista` + `renderizar()`), no cambiar una clase.
+4. **Nunca se llama a `renderizar()`**: falta `renderizar();` al final del archivo.

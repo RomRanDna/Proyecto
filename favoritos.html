@@ -1,213 +1,168 @@
 <!doctype html>
 <html lang="es">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SeriesApp · Mis listas</title>
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <!-- Favicon dentro del HTML: evita el error 404 de /favicon.ico en la consola -->
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23d63a24%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-weight=%27bold%27 font-size=%2714%27 fill=%27white%27 text-anchor=%27middle%27%3ESA%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23d63a24%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-weight=%27bold%27 font-size=%2714%27 fill=%27white%27 text-anchor=%27middle%27%3ESA%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
 
-  <!-- ===== Barra de navegación común ===== -->
+  <!-- ===== Cabecera: navegación común ===== -->
   <header>
-    <nav class="navbar navbar-expand-md nav-app" aria-label="Principal">
+    <nav class="navbar navbar-expand-md nav-app">
       <div class="container">
-        <a class="navbar-brand marca" href="index.html">
-          <span class="marca__canal" aria-hidden="true">SA</span>
-          SeriesApp
+        <a class="navbar-brand d-flex align-items-center gap-2 font-titulo text-uppercase fs-3" href="index.html">
+          <span class="bg-acento dato fw-bold fs-6 px-2 py-1" aria-hidden="true">SA</span> SeriesApp
         </a>
-        <!-- Botón de tema + botón del menú móvil (igual que en index.html) -->
-        <div class="d-flex align-items-center gap-2 ms-auto ms-md-3 order-md-last">
-          <button type="button" class="btn-tema" id="btn-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
-            <span class="btn-tema__icono btn-tema__icono--luna" aria-hidden="true">☾</span>
-            <span class="btn-tema__icono btn-tema__icono--sol" aria-hidden="true">☀</span>
+        <div class="d-flex gap-2 ms-auto ms-md-3 order-md-last">
+          <button type="button" class="btn btn-outline-light" id="btn-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+            <span class="icono-luna" aria-hidden="true">☾</span><span class="icono-sol" aria-hidden="true">☀</span>
           </button>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-            aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
           </button>
         </div>
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto gap-md-3">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Catálogo</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="favoritos.html">Mis listas</a>
-            </li>
+          <ul class="navbar-nav ms-auto gap-md-3 dato text-uppercase small">
+            <li class="nav-item"><a class="nav-link" href="index.html">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="favoritos.html">Mis listas</a></li>
           </ul>
         </div>
       </div>
     </nav>
-    <div class="barras-ajuste" aria-hidden="true"></div>
+    <div class="barras-ajuste"></div>
   </header>
 
   <main class="container py-4">
 
-    <header class="cabecera">
-      <p class="cabecera__antetitulo">Tu programación</p>
-      <h1 class="cabecera__titulo">Mis listas</h1>
-    </header>
-
-    <!-- ===== Pestañas de listas =====
-         data-lista indica qué lista muestra. La activa lleva .activa (classList).
-         Si al final solo haces favoritas, borra las otras dos. -->
-    <div class="pestanas" id="pestanas" role="group" aria-label="Elegir lista">
-      <button type="button" class="pestana activa" data-lista="favoritas">
-        Favoritas <span class="pestana__num" id="num-favoritas">0</span>
-      </button>
-      <button type="button" class="pestana" data-lista="pendientes">
-        Pendientes <span class="pestana__num" id="num-pendientes">0</span>
-      </button>
-      <button type="button" class="pestana" data-lista="vistas">
-        Vistas <span class="pestana__num" id="num-vistas">0</span>
-      </button>
+    <!-- Título de la página -->
+    <div class="border-bottom pb-3 mb-4">
+      <p class="en-directo dato text-uppercase small text-acento mb-1">Tu programación</p>
+      <h1 class="titulo-pagina m-0">Mis listas</h1>
     </div>
 
-    <!-- ===== Resumen ===== -->
-    <section id="resumen" class="row g-3 mb-4" aria-label="Resumen">
+    <!-- Pestañas: data-lista dice qué lista muestra; la elegida lleva .activa -->
+    <div id="pestanas" class="d-flex flex-wrap border-bottom mb-4">
+      <button type="button" class="pestana activa" data-lista="favoritas">Favoritas <span class="badge bg-acento" id="num-favoritas">0</span></button>
+      <button type="button" class="pestana" data-lista="pendientes">Pendientes <span class="badge bg-acento" id="num-pendientes">0</span></button>
+      <button type="button" class="pestana" data-lista="vistas">Vistas <span class="badge bg-acento" id="num-vistas">0</span></button>
+    </div>
+
+    <!-- Resumen -->
+    <div class="row g-3 mb-4">
       <div class="col-6 col-md-3">
-        <div class="marcador marcador--rojo">
-          <p class="marcador__etiqueta">Series en la lista</p>
-          <p class="marcador__valor" id="total-favoritas">0</p>
+        <div class="bg-acento p-3 h-100">
+          <p class="dato text-uppercase small opacity-75 mb-1">Series en la lista</p>
+          <p class="font-titulo display-5 mb-0" id="total-favoritas">0</p>
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="marcador">
-          <p class="marcador__etiqueta">Puntuación media</p>
-          <p class="marcador__valor" id="media-favoritas">–</p>
+        <div class="bg-superficie border p-3 h-100">
+          <p class="dato text-uppercase small text-body-secondary mb-1">Puntuación media</p>
+          <p class="font-titulo display-5 mb-0" id="media-favoritas">–</p>
         </div>
       </div>
+    </div>
+
+    <!-- Lista vacía (JS le quita d-none) -->
+    <div id="sin-favoritas" class="vacio text-center text-body-secondary p-5 d-none">
+      <h2 class="text-body">Pantalla en blanco</h2>
+      <p>Todavía no tienes series en esta lista.</p>
+      <a href="index.html" class="btn-app btn-app--rojo d-inline-block text-decoration-none">Ir al catálogo</a>
+    </div>
+
+    <!-- Tarjetas: JS mete un <li class="col"> por serie dentro del <ul> (igual que en el catálogo) -->
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista" class="visually-hidden">Series de la lista</h2>
+      <ul id="favoritos" class="lista-series row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"></ul>
     </section>
 
-    <!-- ===== Lista vacía (JS le quita d-none si no hay series) ===== -->
-    <div id="sin-favoritas" class="vacio d-none">
-      <h2 class="vacio__titulo">Pantalla en blanco</h2>
-      <p>Todavía no tienes series en esta lista.</p>
-      <a href="index.html" class="btn-app btn-app--rojo text-decoration-none">Ir al catálogo</a>
-    </div>
-
-    <!-- ===== Lista de tarjetas (mismas tarjetas que el catálogo) =====
-         <ul> vacío: JS mete aquí un <li class="col"> por serie de la lista activa. -->
-    <ul id="favoritos" class="lista-series row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"
-      aria-label="Series de la lista"></ul>
-
-    <!-- ===== Planificador de maratón (reto personal) =====
-         Usa las series de la lista Pendientes.
-         Evento "submit" en #form-maraton (con preventDefault) → calcular y pintar el resultado.
-         El último plan se guarda en sessionStorage. -->
-    <section class="planificador" id="planificador" aria-labelledby="titulo-planificador">
-      <header class="planificador__cabecera">
-        <h2 class="planificador__titulo" id="titulo-planificador">Planificador de maratón</h2>
-        <p class="mb-0">Elige series de tus pendientes, cuántos episodios de cada una y a qué hora empiezas.</p>
-      </header>
+    <!-- ===== Planificador de maratón (reto personal) ===== -->
+    <section class="planificador mt-5 pt-4">
+      <h2 class="display-5 mb-2">Planificador de maratón</h2>
+      <p class="mb-4">Elige series de tus pendientes, cuántos episodios de cada una y a qué hora empiezas.</p>
 
       <div class="row g-4">
+        <!-- Formulario: evento "submit" con preventDefault -->
+        <form id="form-maraton" class="col-12 col-lg-7">
 
-        <!-- Formulario -->
-        <div class="col-12 col-lg-7">
-          <form id="form-maraton" class="planificador__form">
-
-            <fieldset class="mb-4">
-              <legend class="planificador__paso"><span>1</span> Series de Pendientes</legend>
-
-              <!--
-                JS genera una .fila-maraton por serie de Pendientes:
-
-                <div class="fila-maraton" data-id="ID">
-                  <input class="form-check-input" type="checkbox" id="maraton-ID" checked>
-                  <label for="maraton-ID" class="fila-maraton__nombre">
-                    NOMBRE <span class="dato">· 45 min/ep.</span>
-                  </label>
-                  <input type="number" class="form-control fila-maraton__episodios" min="1" value="1"
-                         aria-label="Episodios de NOMBRE">
-                </div>
-              -->
-              <div id="maraton-series" class="filas-maraton"></div>
-
-              <!-- Si Pendientes está vacía: JS le quita d-none -->
-              <p id="maraton-sin-series" class="vacio d-none mb-0">
-                No tienes series pendientes. Añade alguna desde el catálogo.
-              </p>
-            </fieldset>
-
-            <fieldset class="mb-4">
-              <legend class="planificador__paso"><span>2</span> Hora de inicio</legend>
-              <input type="time" class="form-control campo-app" id="maraton-inicio" value="20:00"
-                     aria-label="Hora de inicio">
-            </fieldset>
-
-            <fieldset class="mb-4">
-              <legend class="planificador__paso"><span>3</span> Pausas <span class="dato">(opcional)</span></legend>
-              <div class="row g-2 align-items-center">
-                <div class="col-auto"><label for="maraton-pausa-min" class="col-form-label">Descanso de</label></div>
-                <div class="col-3 col-sm-2">
-                  <input type="number" class="form-control campo-app" id="maraton-pausa-min" min="0" value="10">
-                </div>
-                <div class="col-auto"><label for="maraton-pausa-cada" class="col-form-label">min cada</label></div>
-                <div class="col-3 col-sm-2">
-                  <input type="number" class="form-control campo-app" id="maraton-pausa-cada" min="1" value="3">
-                </div>
-                <div class="col-auto">episodios</div>
+          <fieldset class="mb-4">
+            <legend class="dato text-uppercase small fw-semibold"><span class="badge bg-acento fs-6 me-2">1</span>Series de Pendientes</legend>
+            <!--
+              JS mete una fila por serie de Pendientes:
+              <div class="fila-maraton" data-id="ID">
+                <input class="form-check-input" type="checkbox" id="maraton-ID" checked>
+                <label for="maraton-ID">NOMBRE <span class="dato small">· 45 min/ep.</span></label>
+                <input type="number" class="form-control bg-superficie" min="1" value="1" aria-label="Episodios de NOMBRE">
               </div>
-            </fieldset>
+            -->
+            <div id="maraton-series" class="filas-maraton bg-superficie border"></div>
+            <p id="maraton-sin-series" class="vacio text-center text-body-secondary p-4 mb-0 d-none">No tienes series pendientes. Añade alguna desde el catálogo.</p>
+          </fieldset>
 
-            <button type="submit" class="btn-app btn-app--rojo">Calcular maratón</button>
-          </form>
-        </div>
+          <fieldset class="mb-4">
+            <legend class="dato text-uppercase small fw-semibold"><span class="badge bg-acento fs-6 me-2">2</span>Hora de inicio</legend>
+            <input type="time" class="form-control bg-superficie w-auto" id="maraton-inicio" value="20:00" aria-label="Hora de inicio">
+          </fieldset>
+
+          <fieldset class="mb-4">
+            <legend class="dato text-uppercase small fw-semibold"><span class="badge bg-acento fs-6 me-2">3</span>Pausas (opcional)</legend>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <label for="maraton-pausa-min">Descanso de</label>
+              <input type="number" class="form-control bg-superficie campo-corto" id="maraton-pausa-min" min="0" value="10">
+              <label for="maraton-pausa-cada">min cada</label>
+              <input type="number" class="form-control bg-superficie campo-corto" id="maraton-pausa-cada" min="1" value="3">
+              <span>episodios</span>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-app btn-app--rojo">Calcular maratón</button>
+        </form>
 
         <!-- Resultado -->
-        <aside class="col-12 col-lg-5" aria-label="Resultado del maratón" aria-live="polite">
-          <div class="panel planificador__resultado">
+        <div class="col-12 col-lg-5">
+          <div class="bg-superficie border p-4 h-100" aria-live="polite">
             <div class="row g-3 mb-3">
               <div class="col-6">
-                <p class="marcador__etiqueta">Duración total</p>
-                <p class="marcador__valor" id="maraton-total">–</p>
+                <p class="dato text-uppercase small text-body-secondary mb-1">Duración total</p>
+                <p class="font-titulo fs-2 text-nowrap mb-0" id="maraton-total">–</p>
               </div>
               <div class="col-6">
-                <p class="marcador__etiqueta">Terminas a las</p>
-                <p class="marcador__valor text-rojo" id="maraton-fin">–</p>
+                <p class="dato text-uppercase small text-body-secondary mb-1">Terminas a las</p>
+                <p class="font-titulo fs-2 text-acento mb-0" id="maraton-fin">–</p>
               </div>
               <div class="col-6">
-                <p class="marcador__etiqueta">Episodios</p>
-                <p class="marcador__valor" id="maraton-episodios">0</p>
+                <p class="dato text-uppercase small text-body-secondary mb-1">Episodios</p>
+                <p class="font-titulo fs-2 mb-0" id="maraton-episodios">0</p>
               </div>
               <div class="col-6">
-                <p class="marcador__etiqueta">Pausas</p>
-                <p class="marcador__valor" id="maraton-pausas">0</p>
+                <p class="dato text-uppercase small text-body-secondary mb-1">Pausas</p>
+                <p class="font-titulo fs-2 mb-0" id="maraton-pausas">0</p>
               </div>
             </div>
 
-            <h3 class="panel__titulo">Horario</h3>
+            <h3 class="fs-4">Horario</h3>
             <!--
-              JS genera un <li> por serie (o por pausa):
-              <li><time datetime="20:00">20:00</time> NOMBRE <span class="dato">· 3 ep.</span></li>
-              <li class="horario__pausa"><time datetime="22:15">22:15</time> Descanso <span class="dato">· 10 min</span></li>
+              JS mete un <li> por serie o pausa:
+              <li><time>20:00</time> NOMBRE <span class="dato small">· 3 ep.</span></li>
+              <li class="horario__pausa"><time>22:15</time> Descanso <span class="dato small">· 10 min</span></li>
             -->
-            <ol class="horario" id="maraton-horario">
-              <li class="horario__vacio">Pulsa "Calcular maratón" para ver tu horario.</li>
+            <ol id="maraton-horario" class="horario list-unstyled border-top m-0">
+              <li class="text-body-secondary small border-0">Pulsa "Calcular maratón" para ver tu horario.</li>
             </ol>
           </div>
-        </aside>
-
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie">
+  <footer class="border-top mt-5 py-3 dato text-uppercase small text-body-secondary">
     <div class="container d-flex flex-wrap justify-content-between gap-2">
       <span>SeriesApp · Proyecto DWEC + DIW</span>
       <span>Datos de <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVMaze</a></span>
@@ -215,11 +170,9 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-    crossorigin="anonymous"></script>
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   <script src="javascript/storage.js"></script>
   <script src="javascript/tarjetas.js"></script>
   <script src="javascript/favoritos.js"></script>
 </body>
-
 </html>

@@ -12,6 +12,7 @@ let ordenActivo = "";
 // TODO: querySelector de #catalogo, #buscador, #filtro-generos, #orden, #cargando, #error, #sin-resultados, #contador-series, modal…
 
 const lista = document.querySelector(".lista-series");
+const contador = document.querySelector("#contador-series");
 
 
 
@@ -31,38 +32,21 @@ function obtenerSeriesVisibles() {
 }
 
 // ---------- PINTAR ----------
-// TODO: pintar()
-//  - Una sola función que se llama CADA VEZ que cambia el estado.
-//  - Genera el HTML de las tarjetas con map + crearTarjeta y lo mete en #catalogo.
-//  - Si no hay resultados, un mensaje.
 
+// Decisión: una sola función que vacía y vuelve a pintar la lista, porque así la pantalla siempre refleja el estado (y no cambiar tarjetas sueltas, porque se desincronizan).
 function renderizar() {
 
     lista.innerHTML = "";
 
-    seriesVisibles.forEach(serie => {
+    obtenerSeriesVisibles();
 
-        const item = document.createElement("li");
+    seriesVisibles.forEach(serie => {    
 
-        item.classList.add("col");
+        lista.appendChild(crearTarjeta(serie));
 
-        item.innerHTML = `
-            <article class="tarjeta-serie" data-id="${serie.id}" tabindex="0">
-                <div class="tarjeta-serie__poster">
-                    <img src="${imagen}" alt="Póster de ${serie.name}" loading="lazy">
-                    <span class="tarjeta-serie__nota">★ ${nota}</span>
-                    <button type="button" class="btn-fav" data-accion="favorito" aria-label="Añadir ${serie.name} a favoritas">♡</button>
-                </div>
-                <div class="tarjeta-serie__cuerpo">
-                    <h2 class="tarjeta-serie__titulo">${serie.name}</h2>
-                    <p class="tarjeta-serie__generos">${generos}</p>
-                    <p class="tarjeta-serie__meta dato">${idioma} · ${duracion}</p>
-                </div>
-            </article>
-        `;
-
-        lista.appendChild(item);
     });
+
+    contador.textContent = seriesVisibles.length;
 
 }
 
@@ -96,13 +80,29 @@ function renderizar() {
 //
 // Decisión: delegación en #catalogo, porque … (y no un listener por tarjeta, porque …)
 
-// ---------- ARRANQUE ----------
-// TODO: función async iniciar()
-//  - Mostrar #cargando
-//  - try { seriesOriginales = await ... ; pintarGeneros(); pintar(); }
-//  - catch (error) { mostrar mensaje claro en #error }
-//  - finally { ocultar #cargando }
+lista.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-accion='favorito']");
+    if (btn) {
+        e.stopPropagation();
+        
+        const tarjeta = btn.closest(".tarjeta-serie");
+        tarjeta.classList.toggle("favorita");
 
+        return;
+    }
+
+    const tarjeta = e.target.closest("[data-id]");
+    if (tarjeta) {
+        const id = tarjeta.dataset.id;
+        const tarjetaEncontrada = seriesVisibles.find(serie => serie.id == id)
+    }
+
+})
+
+
+// ---------- ARRANQUE ----------
+
+// Decisión: try/catch/finally, porque el catch enseña el error en #error y el finally oculta la carga pase lo que pase (y no ocultarla en el try, porque si falla se quedaría para siempre).
 async function iniciar() {
     try {
         seriesOriginales = await obtenerSeries();
@@ -131,5 +131,6 @@ async function iniciar() {
 //       dataset.lista → alternarEnLista(nombreLista, serie) →
 //       .en-lista con classList, y volver a pintar() las tarjetas.
 
+
+
 iniciar();
-renderizar();
