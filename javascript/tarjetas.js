@@ -3,6 +3,7 @@
 // Bloque: 🧱 DOM y estado · ⚙️ Template literals
 // =========================================================
 
+// Crea el <li> de la tarjeta de una serie (imagen, nota, ♥, nombre, géneros, idioma).
 // Decisión: crearTarjeta en un archivo aparte, porque la usan el catálogo y Mis listas (y no copiarla en cada página, porque habría que cambiarla en dos sitios).
 // Decisión: createElement + template literal, porque creo el <li> con classList y relleno su HTML de una vez (y no innerHTML +=, porque rehace toda la lista en cada vuelta).
 function crearTarjeta(serie) {

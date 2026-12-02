@@ -13,8 +13,8 @@
 </head>
 <body>
 
-  <!-- ===== Cabecera: navegación común ===== -->
-  <header>
+  <!-- ===== Cabecera: navegación común (sticky-top: se queda fija arriba al hacer scroll) ===== -->
+  <header class="sticky-top">
     <nav class="navbar navbar-expand-md nav-app">
       <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2 font-titulo text-uppercase fs-3" href="index.html">
@@ -134,7 +134,7 @@
     -->
   </main>
 
-  <!-- ===== Modal de detalle (el contenido lo genera JS) ===== -->
+  <!-- ===== Modal de detalle (la misma que en favoritos.html; la rellena modal.js) ===== -->
   <div class="modal fade modal-app" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -168,6 +168,9 @@
     </div>
   </div>
 
+  <!-- Volver arriba: es un enlace a "#top", así sube sin JS (Bootstrap ya hace el scroll suave) -->
+  <a href="#top" class="btn-app position-fixed bottom-0 end-0 m-3 m-md-4 z-3 text-decoration-none" aria-label="Volver arriba">↑</a>
+
   <footer class="border-top mt-5 py-3 dato text-uppercase small text-body-secondary">
     <div class="container d-flex flex-wrap justify-content-between gap-2">
       <span>SeriesApp · Proyecto DWEC + DIW</span>
@@ -180,6 +183,7 @@
   <script src="javascript/storage.js"></script>
   <script src="javascript/api.js"></script>
   <script src="javascript/tarjetas.js"></script>
+  <script src="javascript/modal.js"></script>
   <script src="javascript/catalogo.js"></script>
 </body>
 </html>

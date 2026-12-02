@@ -13,8 +13,8 @@
 </head>
 <body>
 
-  <!-- ===== Cabecera: navegación común ===== -->
-  <header>
+  <!-- ===== Cabecera: navegación común (sticky-top: se queda fija arriba al hacer scroll) ===== -->
+  <header class="sticky-top">
     <nav class="navbar navbar-expand-md nav-app">
       <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2 font-titulo text-uppercase fs-3" href="index.html">
@@ -162,6 +162,29 @@
     </section>
   </main>
 
+  <!-- ===== Modal de detalle (la misma que en index.html; la rellena modal.js) ===== -->
+  <div class="modal fade modal-app" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-2" id="modal-titulo"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <!-- Aquí no se usa, pero está para que modal.js lo encuentre en las dos páginas -->
+        <p id="modal-motivo" class="bg-destacado border-bottom dato text-uppercase small px-3 py-2 mb-0 d-none"></p>
+        <div class="modal-body" id="modal-cuerpo"></div>
+        <div class="modal-footer gap-2" id="modal-listas">
+          <button type="button" class="btn-app" data-lista="pendientes">+ Pendientes</button>
+          <button type="button" class="btn-app" data-lista="vistas">✓ Vistas</button>
+          <button type="button" class="btn-app btn-app--rojo" id="modal-favorito" data-lista="favoritas">♡ Favorita</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Volver arriba: es un enlace a "#top", así sube sin JS (Bootstrap ya hace el scroll suave) -->
+  <a href="#top" class="btn-app position-fixed bottom-0 end-0 m-3 m-md-4 z-3 text-decoration-none" aria-label="Volver arriba">↑</a>
+
   <footer class="border-top mt-5 py-3 dato text-uppercase small text-body-secondary">
     <div class="container d-flex flex-wrap justify-content-between gap-2">
       <span>SeriesApp · Proyecto DWEC + DIW</span>
@@ -173,6 +196,7 @@
           integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   <script src="javascript/storage.js"></script>
   <script src="javascript/tarjetas.js"></script>
+  <script src="javascript/modal.js"></script>
   <script src="javascript/favoritos.js"></script>
 </body>
 </html>

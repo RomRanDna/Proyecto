@@ -5,6 +5,7 @@
 
 const URL_API = "https://api.tvmaze.com/shows?page=0";
 
+// Pide las series a TVMaze y devuelve el array.
 // Decisión: async/await, porque se lee de arriba abajo (y no .then(), porque encadena callbacks).
 // Decisión: sin try/catch aquí, porque el error lo enseña iniciar() en pantalla (y no aquí, porque api.js no conoce el HTML).
 async function obtenerSeries() {

@@ -1,38 +1,47 @@
 // =========================================================
-// storage.js · Favoritos en localStorage (lo usan las dos páginas)
+// storage.js · Listas en localStorage (lo usan las dos páginas)
 // Bloque: 💾 Persistencia
 // =========================================================
 
-const CLAVE_FAVORITOS = "seriesapp-favoritos";
+const CLAVE_LISTAS = "seriesapp-listas";
 
-// DECISIÓN QUE TIENES QUE TOMAR: qué guardas de cada favorita.
-//  a) Solo los id → favoritos.html tendría que volver a pedir la API.
-//  b) Objetos con lo necesario (id, name, image, rating, genres…) →
-//     favoritos.html funciona sin hacer otra petición.
-// Decisión: … , porque … (y no … , porque …)
 
-// TODO: leerFavoritos()
-//  - JSON.parse de localStorage.getItem(CLAVE_FAVORITOS)
-//  - Si todavía no hay nada guardado (null), devolver [] para que la app funcione igual.
+// Decisión: localStorage, porque las listas deben seguir al cerrar el navegador (y no sessionStorage, porque se borra al cerrar la pestaña).
+// Decisión: guardo un objeto con los datos de la serie, porque Mis listas no pide la API (y no solo el id, porque tendría que volver a pedirla).
 
-// TODO: guardarFavoritos(lista)
-//  - localStorage.setItem con JSON.stringify
+// Devuelve las tres listas guardadas (o vacías si no hay nada).
+function leerListas() {
+    const guardado = localStorage.getItem(CLAVE_LISTAS);
+    return guardado ? JSON.parse(guardado) : {favoritas: [], pendientes: [], vistas: []};
+    console.log(guardado);
+}
 
-// TODO: esFavorita(id)  → true/false (pista: un método de array que devuelve booleano)
+// Guarda las tres listas en localStorage como texto JSON.
+function guardarListas(listas) {
+    localStorage.setItem(CLAVE_LISTAS, JSON.stringify(listas));
+}
 
-// TODO: alternarFavorita(serie)
-//  - Si ya está, quitarla; si no, añadirla.
-//  - Aquí encaja bien el spread para añadir sin modificar: [...favoritos, nueva]
-//  - Después: guardar y volver a pintar.
+// true si la serie con ese id está en la lista indicada.
+function estaEnLista(nombreLista, idSerie) {
+    return leerListas()[nombreLista].some(({id}) => id === idSerie);
+}
 
-// ---------- LISTAS PROPIAS (reto personal) ----------
-// Si haces listas, en vez de un array de favoritas guarda UN objeto:
-//   { favoritas: [], pendientes: [], vistas: [] }
-// (el nombre de cada lista coincide con los data-lista del HTML).
-// De cada serie guarda también averageRuntime: lo necesita el planificador.
-//
-// TODO: leerListas()                     → objeto vacío si no hay nada guardado
-// TODO: guardarListas(listas)
-// TODO: estaEnLista(nombreLista, id)     → some
-// TODO: alternarEnLista(nombreLista, serie)
-//        → quitar con filter, o añadir con [...lista, serie]
+// Si la serie está en la lista la quita; si no, la añade. Después guarda.
+function alternarEnLista(nombreLista, serie) {
+    const listas = leerListas();
+
+    if (estaEnLista(nombreLista, serie.id)) {
+        listas[nombreLista] = listas[nombreLista].filter(({id}) => id !== serie.id);
+    } else {
+        const {id, name, image, genres, rating, language, averageRuntime} = serie;
+        listas[nombreLista] = [...listas[nombreLista], {id, name, image, genres, rating, language, averageRuntime}];
+    }
+
+    guardarListas(listas);
+}
+
+console.log(CLAVE_LISTAS)
+
+
+
+

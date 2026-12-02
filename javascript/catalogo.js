@@ -9,10 +9,12 @@ let generoActivo = "Todos";
 let ordenActivo = "";
 
 // ---------- REFERENCIAS AL DOM ----------
-// TODO: querySelector de #catalogo, #buscador, #filtro-generos, #orden, #cargando, #error, #sin-resultados, #contador-series, modal…
 
 const lista = document.querySelector(".lista-series");
 const contador = document.querySelector("#contador-series");
+const buscador = document.querySelector("#buscador");
+const orden = document.querySelector("#orden");
+const generos = document.querySelector("#filtro-generos");
 
 
 
@@ -33,6 +35,7 @@ function obtenerSeriesVisibles() {
 
 // ---------- PINTAR ----------
 
+// Pinta las tarjetas de seriesVisibles y actualiza el contador.
 // Decisión: una sola función que vacía y vuelve a pintar la lista, porque así la pantalla siempre refleja el estado (y no cambiar tarjetas sueltas, porque se desincronizan).
 function renderizar() {
 
@@ -57,29 +60,44 @@ function renderizar() {
 //    (pista: flatMap + Set, o reduce) y crear un <button class="chip-genero" data-genero="..."> por género
 //    dentro de #filtro-generos (el botón "Todos" ya está en el HTML).
 
-// TODO: abrirModal(serie)
-//  - Rellenar #modal-titulo y #modal-cuerpo (summary, premiered, language…).
-//  - summary viene con etiquetas HTML (<p>, <b>) de la API.
-//  - Botón de favorito también dentro del modal.
-//  - Abrir con bootstrap.Modal.getOrCreateInstance(...).show()
-
 // ---------- EVENTOS ----------
 // Bloque: 🖱️ Eventos (mínimo 4 tipos distintos, uno de teclado)
 //
-// TODO: "input" en #buscador → actualizar textoBusqueda y pintar()
-// TODO: "change" en #orden → actualizar estado y pintar()
+// Al escribir en el buscador, guarda el texto y vuelve a pintar.
+buscador.addEventListener("input", () => {
+    textoBusqueda = buscador.textContent;
+    renderizar();
+});
+
+// Al cambiar el desplegable, guarda el orden elegido y vuelve a pintar.
+orden.addEventListener("change", () => {
+    ordenActivo = orden.textContent;
+    renderizar();
+});
+
 // TODO: "click" en #filtro-generos con DELEGACIÓN → leer dataset.genero,
 //       mover la clase .activo con classList y pintar()
-// TODO: "click" en #catalogo con DELEGACIÓN:
-//  - event.target.closest("[data-accion='favorito']") → alternar favorita
-//      y stopPropagation() para que NO se abra el modal
-//      (o comprobar primero el botón y hacer return; elige y justifícalo)
-//  - event.target.closest("[data-id]") → leer dataset.id → find → abrirModal
-// TODO: un evento de teclado ("keydown"/"keyup"), p. ej. Escape para limpiar
-//       el buscador o Enter para abrir una tarjeta enfocada.
-//
-// Decisión: delegación en #catalogo, porque … (y no un listener por tarjeta, porque …)
 
+
+
+// Esc en el buscador: lo vacía.
+buscador.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        buscador.textContent = "";
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "Enter") {
+        
+    };
+
+});
+
+
+// Clic en la lista: el ♥ marca favorita; el resto de la tarjeta abre la modal.
+// Decisión: delegación en #catalogo, porque … (y no un listener por tarjeta, porque …)
 lista.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-accion='favorito']");
     if (btn) {
@@ -102,6 +120,7 @@ lista.addEventListener("click", (e) => {
 
 // ---------- ARRANQUE ----------
 
+// Pide las series, las pinta y, si falla, enseña el error.
 // Decisión: try/catch/finally, porque el catch enseña el error en #error y el finally oculta la carga pase lo que pase (y no ocultarla en el try, porque si falla se quedaría para siempre).
 async function iniciar() {
     try {
@@ -126,10 +145,7 @@ async function iniciar() {
 //     Al abrir la modal desde una tarjeta normal, volver a ocultar #modal-motivo.
 //  Casos límite: listas vacías o sin candidatas → mensaje para el usuario.
 
-// ---------- BOTONES DE LISTAS EN LA MODAL ----------
-// TODO: click con DELEGACIÓN en #modal-listas → closest("[data-lista]") →
-//       dataset.lista → alternarEnLista(nombreLista, serie) →
-//       .en-lista con classList, y volver a pintar() las tarjetas.
+// (abrirModal y los botones de listas de la modal están en modal.js)
 
 
 

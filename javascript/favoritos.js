@@ -4,9 +4,11 @@
 
 // ---------- ESTADO ----------
 
-let favoritos = leerFavoritos();
+let favoritos = leerListas();
 
 const lista = document.querySelector("#favoritos");
+const catalogo = document.querySelector("#catalogo");
+const liCatalogo = document.querySelectorAll("li");
 
 // ---------- PINTAR ----------
 // TODO: pintarFavoritos()
@@ -19,13 +21,13 @@ const lista = document.querySelector("#favoritos");
 
 function renderizar() {
 
-    if (favoritos.length === 0) {
+    if (favoritos.favoritos.length === 0) {
         document.querySelector("#sin-favoritas").classList.toggle("d-none");
     }
 
     lista.innerHTML = "";
 
-    favoritos.forEach(serie => {    
+    favoritos.favoritos.forEach(serie => {    
 
         lista.appendChild(crearTarjeta(serie));
 
@@ -71,3 +73,6 @@ lista.addEventListener("click", (e) => {
 //  - Guardar el plan en sessionStorage (y recuperarlo al cargar la página).
 //
 // Decisión: sessionStorage para el plan, porque … (y no localStorage, porque …)
+
+
+renderizar();
