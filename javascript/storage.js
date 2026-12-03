@@ -13,7 +13,6 @@ const CLAVE_LISTAS = "seriesapp-listas";
 function leerListas() {
     const guardado = localStorage.getItem(CLAVE_LISTAS);
     return guardado ? JSON.parse(guardado) : {favoritas: [], pendientes: [], vistas: []};
-    console.log(guardado);
 }
 
 // Guarda las tres listas en localStorage como texto JSON.
@@ -40,8 +39,7 @@ function alternarEnLista(nombreLista, serie) {
     guardarListas(listas);
 }
 
-console.log(CLAVE_LISTAS)
-
-
-
-
+// ---------- TEMA CLARO / OSCURO (las dos páginas cargan storage.js) ----------
+// TODO: al cargar, leer el tema de localStorage y ponerlo en <html> (document.documentElement).
+// TODO: "click" en #btn-tema → poner/quitar data-bs-theme="dark" en <html>,
+//       cambiar su aria-label ("Cambiar a modo claro/oscuro") y guardarlo en localStorage.

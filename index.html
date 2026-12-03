@@ -11,26 +11,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <!-- ===== Cabecera: navegación común (sticky-top: se queda fija arriba al hacer scroll) ===== -->
+  <!-- ===== Cabecera (sticky-top: se queda fija arriba). La barra es oscura con data-bs-theme="dark" ===== -->
   <header class="sticky-top">
-    <nav class="navbar navbar-expand-md nav-app">
+    <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark">
       <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2 font-titulo text-uppercase fs-3" href="index.html">
-          <span class="bg-acento dato fw-bold fs-6 px-2 py-1" aria-hidden="true">SA</span> SeriesApp
+        <a class="navbar-brand d-flex align-items-center gap-2 font-titulo fs-3" href="index.html">
+          <span class="text-bg-danger dato fw-bold fs-6 px-2 py-1" aria-hidden="true">SA</span> SeriesApp
         </a>
         <!-- Tema + menú móvil: siempre visibles; en escritorio quedan a la derecha -->
         <div class="d-flex gap-2 ms-auto ms-md-3 order-md-last">
-          <button type="button" class="btn btn-outline-light" id="btn-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <button type="button" class="btn btn-outline-light btn-sm" id="btn-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
             <span class="icono-luna" aria-hidden="true">☾</span><span class="icono-sol" aria-hidden="true">☀</span>
           </button>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
           </button>
         </div>
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto gap-md-3 dato text-uppercase small">
+          <ul class="navbar-nav nav-underline ms-auto gap-md-3 dato text-uppercase small">
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Catálogo</a></li>
             <li class="nav-item"><a class="nav-link" href="favoritos.html">Mis listas</a></li>
           </ul>
@@ -40,26 +40,26 @@
     <div class="barras-ajuste"></div>
   </header>
 
-  <main class="container py-4">
+  <main class="container flex-grow-1 py-4">
 
     <!-- Título de la página -->
     <div class="border-bottom pb-3 mb-4">
-      <p class="en-directo dato text-uppercase small text-acento mb-1">En antena</p>
-      <h1 class="titulo-pagina m-0">Catálogo</h1>
+      <p class="en-directo dato text-uppercase small text-danger mb-1">En antena</p>
+      <h1 class="display-1 m-0">Catálogo</h1>
       <p class="col-lg-5 text-body-secondary mt-2 mb-0">Todas las series del catálogo de TVMaze. Busca, filtra por género y apunta las que quieras ver.</p>
     </div>
 
     <!-- ¿Qué veo hoy? (reto personal) -->
-    <section class="que-veo border d-flex flex-wrap justify-content-between align-items-center gap-3 px-4 py-3 mb-4">
+    <section class="text-bg-dark border-start border-5 border-warning d-flex flex-wrap justify-content-between align-items-center gap-3 px-4 py-3 mb-4">
       <div>
         <h2 class="fs-2 mb-1">¿Qué veo hoy?</h2>
         <p class="small opacity-75 mb-0">Te elegimos una serie según lo que más se repite en tus listas.</p>
       </div>
-      <button type="button" class="btn-app btn-app--rojo" id="btn-que-veo">▶ Sorpréndeme</button>
+      <button type="button" class="btn btn-danger" id="btn-que-veo">▶ Sorpréndeme</button>
     </section>
 
     <!-- Buscar, ordenar y filtrar -->
-    <section class="bg-superficie border p-3 mb-4">
+    <section class="bg-body-tertiary border p-3 mb-4">
       <div class="row g-3 align-items-end">
         <div class="col-12 col-lg-7">
           <label for="buscador" class="form-label dato text-uppercase small">Buscar por nombre</label>
@@ -69,20 +69,25 @@
           <label for="orden" class="form-label dato text-uppercase small">Ordenar por</label>
           <select class="form-select" id="orden">
             <option value="">Sin ordenar</option>
-            <option value="nombre">Nombre (A-Z)</option>
-            <option value="puntuacion">Puntuación (mayor primero)</option>
-            <option value="estreno">Estreno (más reciente)</option>
+            <option value="nombreAZ" selected>Nombre (A-Z)</option>
+            <option value="nombreZA">Nombre (Z-A)</option>
+            <option value="puntuacionMayor">Puntuación (mayor primero)</option>
+            <option value="puntuacionMenor">Puntuación (menor primero)</option>
           </select>
         </div>
         <p class="col-4 col-lg-2 text-end dato small text-body-secondary mb-2"><kbd>Esc</kbd> limpia la búsqueda</p>
 
-        <div class="col-12">
-          <p class="form-label dato text-uppercase small">Género</p>
-          <!-- JS añade un <button class="chip-genero" data-genero="..."> por género -->
-          <div id="filtro-generos" class="d-flex flex-wrap gap-2">
-            <button type="button" class="chip-genero activo" data-genero="">Todos</button>
+        <!--
+          Géneros: un botón por género. El elegido lleva la clase "active" de Bootstrap (se pinta en azul).
+          JS añade uno por género, igual que "Todos":
+            <button type="button" class="btn btn-outline-dark btn-sm" value="Drama">Drama</button>
+        -->
+        <fieldset class="col-12">
+          <legend class="form-label dato text-uppercase small">Género</legend>
+          <div id="generos" class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-dark btn-sm active">Todos</button>
           </div>
-        </div>
+        </fieldset>
       </div>
     </section>
 
@@ -96,13 +101,13 @@
 
     <!-- Error (JS le quita d-none) -->
     <div id="error" class="sin-senal border text-center px-4 py-5 my-4 d-none" role="alert">
-      <h2 class="display-3 text-acento mb-2">Sin señal</h2>
+      <h2 class="display-3 text-danger mb-2">Sin señal</h2>
       <p id="error-mensaje" class="col-lg-6 mx-auto mb-4">No hemos podido cargar las series. Comprueba tu conexión e inténtalo de nuevo.</p>
-      <button type="button" class="btn-app btn-app--rojo" id="btn-reintentar">Reintentar</button>
+      <button type="button" class="btn btn-danger" id="btn-reintentar">Reintentar</button>
     </div>
 
     <!-- Sin resultados (JS le quita d-none) -->
-    <div id="sin-resultados" class="vacio text-center text-body-secondary p-5 d-none">
+    <div id="sin-resultados" class="border border-dashed text-center text-body-secondary p-5 d-none">
       <h2 class="text-body">Nada en este canal</h2>
       <p class="mb-0">Ninguna serie coincide con tu búsqueda. Prueba con otro nombre o quita el filtro de género.</p>
     </div>
@@ -110,66 +115,74 @@
     <!-- Tarjetas: JS mete un <li class="col"> por serie dentro del <ul> -->
     <section aria-labelledby="titulo-series">
       <h2 id="titulo-series" class="visually-hidden">Series</h2>
-      <ul id="catalogo" class="lista-series row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"></ul>
+      <ul id="catalogo" class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"></ul>
     </section>
 
     <!--
-      Ejemplo de tarjeta (lo que va dentro de cada <li class="col">):
+      Ejemplo de tarjeta (lo que va dentro de cada <li class="col">). Es una .card de Bootstrap:
 
-      <article class="tarjeta-serie" data-id="ID" tabindex="0">
-        <div class="tarjeta-serie__poster">
-          <img src="IMAGEN" alt="Póster de NOMBRE" loading="lazy">
-          <span class="tarjeta-serie__nota">★ NOTA</span>
-          <button type="button" class="btn-fav" data-accion="favorito" aria-label="Añadir NOMBRE a favoritas">♡</button>
+      <article class="card tarjeta h-100 bg-body-tertiary" data-id="ID" tabindex="0">
+        <div class="position-relative border-bottom">
+          <div class="ratio ratio-poster bg-dark">
+            <img src="IMAGEN" class="object-fit-cover" alt="Póster de NOMBRE" loading="lazy">
+          </div>
+          <span class="badge text-bg-warning border border-dark position-absolute top-0 end-0 m-2">★ NOTA</span>
+          <button type="button" class="btn btn-light btn-sm position-absolute top-0 start-0 m-2" aria-label="Añadir NOMBRE a favoritas">♡</button>
         </div>
-        <div class="tarjeta-serie__cuerpo">
-          <h2 class="tarjeta-serie__titulo">NOMBRE</h2>
-          <p class="tarjeta-serie__generos">DRAMA · THRILLER</p>
-          <p class="tarjeta-serie__meta dato">IDIOMA</p>
+        <div class="card-body d-flex flex-column gap-1">
+          <h2 class="card-title fs-4 mb-0">NOMBRE</h2>
+          <p class="dato small text-uppercase text-primary mb-0">DRAMA · THRILLER</p>
+          <p class="dato small text-body-secondary border-top border-1 border-dashed mt-auto pt-2 mb-0">IDIOMA</p>
         </div>
       </article>
 
-      Favorita: añadir "favorita" al <article> y poner ♥.
+      Favorita: en el <article> "border-danger" y en el botón "btn-danger" (en vez de "btn-light") con ♥.
       Sin imagen: img/sin-imagen.svg
     -->
   </main>
 
   <!-- ===== Modal de detalle (la misma que en favoritos.html; la rellena modal.js) ===== -->
-  <div class="modal fade modal-app" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+  <div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
+      <div class="modal-content bg-body-tertiary">
         <div class="modal-header">
           <h2 class="modal-title fs-2" id="modal-titulo"></h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <!-- Solo para "¿Qué veo hoy?": JS escribe el motivo y le quita d-none -->
-        <p id="modal-motivo" class="bg-destacado border-bottom dato text-uppercase small px-3 py-2 mb-0 d-none"></p>
+        <p id="modal-motivo" class="text-bg-warning border-bottom dato text-uppercase small px-3 py-2 mb-0 d-none"></p>
         <!--
-          Ejemplo de #modal-cuerpo:
+          Ejemplo de #modal-cuerpo (dl con la rejilla de Bootstrap):
           <div class="row g-4">
             <div class="col-md-4"><img class="img-fluid border" src="..." alt="..."></div>
             <div class="col-md-8">
               <div>SUMMARY</div>
-              <dl class="ficha mt-3 mb-0">
-                <dt>Estreno</dt><dd>2013-06-24</dd>
-                <dt>Idioma</dt><dd>English</dd>
+              <dl class="row dato small mt-3 mb-0">
+                <dt class="col-4 fw-normal text-uppercase text-body-secondary">Estreno</dt><dd class="col-8">2013-06-24</dd>
+                <dt class="col-4 fw-normal text-uppercase text-body-secondary">Idioma</dt><dd class="col-8">English</dd>
               </dl>
             </div>
           </div>
         -->
         <div class="modal-body" id="modal-cuerpo"></div>
-        <!-- Botones de listas: data-lista dice a qué lista va; si ya está, JS le pone .en-lista -->
+        <!--
+          Botones de listas: checkbox de Bootstrap (btn-check). Marcado = la serie está en esa lista.
+          JS: al abrir, input.checked = estaEnLista(input.value, serie.id); al cambiar, alternarEnLista(e.target.value, …)
+        -->
         <div class="modal-footer gap-2" id="modal-listas">
-          <button type="button" class="btn-app" data-lista="pendientes">+ Pendientes</button>
-          <button type="button" class="btn-app" data-lista="vistas">✓ Vistas</button>
-          <button type="button" class="btn-app btn-app--rojo" id="modal-favorito" data-lista="favoritas">♡ Favorita</button>
+          <input type="checkbox" class="btn-check" id="lista-pendientes" value="pendientes" autocomplete="off">
+          <label class="btn btn-outline-dark" for="lista-pendientes">+ Pendientes</label>
+          <input type="checkbox" class="btn-check" id="lista-vistas" value="vistas" autocomplete="off">
+          <label class="btn btn-outline-dark" for="lista-vistas">✓ Vistas</label>
+          <input type="checkbox" class="btn-check" id="lista-favoritas" value="favoritas" autocomplete="off">
+          <label class="btn btn-outline-danger" for="lista-favoritas">♥ Favorita</label>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Volver arriba: es un enlace a "#top", así sube sin JS (Bootstrap ya hace el scroll suave) -->
-  <a href="#top" class="btn-app position-fixed bottom-0 end-0 m-3 m-md-4 z-3 text-decoration-none" aria-label="Volver arriba">↑</a>
+  <a href="#top" class="btn btn-outline-dark position-fixed bottom-0 end-0 m-3 m-md-4 z-3" aria-label="Volver arriba">↑</a>
 
   <footer class="border-top mt-5 py-3 dato text-uppercase small text-body-secondary">
     <div class="container d-flex flex-wrap justify-content-between gap-2">

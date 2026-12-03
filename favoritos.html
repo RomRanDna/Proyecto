@@ -11,25 +11,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <!-- ===== Cabecera: navegación común (sticky-top: se queda fija arriba al hacer scroll) ===== -->
+  <!-- ===== Cabecera (sticky-top: se queda fija arriba). La barra es oscura con data-bs-theme="dark" ===== -->
   <header class="sticky-top">
-    <nav class="navbar navbar-expand-md nav-app">
+    <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark">
       <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2 font-titulo text-uppercase fs-3" href="index.html">
-          <span class="bg-acento dato fw-bold fs-6 px-2 py-1" aria-hidden="true">SA</span> SeriesApp
+        <a class="navbar-brand d-flex align-items-center gap-2 font-titulo fs-3" href="index.html">
+          <span class="text-bg-danger dato fw-bold fs-6 px-2 py-1" aria-hidden="true">SA</span> SeriesApp
         </a>
         <div class="d-flex gap-2 ms-auto ms-md-3 order-md-last">
-          <button type="button" class="btn btn-outline-light" id="btn-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <button type="button" class="btn btn-outline-light btn-sm" id="btn-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
             <span class="icono-luna" aria-hidden="true">☾</span><span class="icono-sol" aria-hidden="true">☀</span>
           </button>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
           </button>
         </div>
         <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav ms-auto gap-md-3 dato text-uppercase small">
+          <ul class="navbar-nav nav-underline ms-auto gap-md-3 dato text-uppercase small">
             <li class="nav-item"><a class="nav-link" href="index.html">Catálogo</a></li>
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="favoritos.html">Mis listas</a></li>
           </ul>
@@ -39,31 +39,37 @@
     <div class="barras-ajuste"></div>
   </header>
 
-  <main class="container py-4">
+  <main class="container flex-grow-1 py-4">
 
     <!-- Título de la página -->
     <div class="border-bottom pb-3 mb-4">
-      <p class="en-directo dato text-uppercase small text-acento mb-1">Tu programación</p>
-      <h1 class="titulo-pagina m-0">Mis listas</h1>
+      <p class="en-directo dato text-uppercase small text-danger mb-1">Tu programación</p>
+      <h1 class="display-1 m-0">Mis listas</h1>
     </div>
 
-    <!-- Pestañas: data-lista dice qué lista muestra; la elegida lleva .activa -->
-    <div id="pestanas" class="d-flex flex-wrap border-bottom mb-4">
-      <button type="button" class="pestana activa" data-lista="favoritas">Favoritas <span class="badge bg-acento" id="num-favoritas">0</span></button>
-      <button type="button" class="pestana" data-lista="pendientes">Pendientes <span class="badge bg-acento" id="num-pendientes">0</span></button>
-      <button type="button" class="pestana" data-lista="vistas">Vistas <span class="badge bg-acento" id="num-vistas">0</span></button>
+    <!--
+      Pestañas: botones-radio de Bootstrap (btn-check) en un btn-group. Solo una marcada;
+      JS lee la elegida con e.target.value en el evento "change" de #pestanas.
+    -->
+    <div id="pestanas" class="btn-group flex-wrap mb-4" role="group" aria-label="Elegir lista">
+      <input type="radio" class="btn-check" name="lista" id="pestana-favoritas" value="favoritas" checked>
+      <label class="btn btn-outline-dark" for="pestana-favoritas">Favoritas <span class="badge text-bg-danger" id="num-favoritas">0</span></label>
+      <input type="radio" class="btn-check" name="lista" id="pestana-pendientes" value="pendientes">
+      <label class="btn btn-outline-dark" for="pestana-pendientes">Pendientes <span class="badge text-bg-danger" id="num-pendientes">0</span></label>
+      <input type="radio" class="btn-check" name="lista" id="pestana-vistas" value="vistas">
+      <label class="btn btn-outline-dark" for="pestana-vistas">Vistas <span class="badge text-bg-danger" id="num-vistas">0</span></label>
     </div>
 
     <!-- Resumen -->
     <div class="row g-3 mb-4">
       <div class="col-6 col-md-3">
-        <div class="bg-acento p-3 h-100">
+        <div class="text-bg-danger border p-3 h-100">
           <p class="dato text-uppercase small opacity-75 mb-1">Series en la lista</p>
           <p class="font-titulo display-5 mb-0" id="total-favoritas">0</p>
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="bg-superficie border p-3 h-100">
+        <div class="bg-body-tertiary border p-3 h-100">
           <p class="dato text-uppercase small text-body-secondary mb-1">Puntuación media</p>
           <p class="font-titulo display-5 mb-0" id="media-favoritas">–</p>
         </div>
@@ -71,20 +77,20 @@
     </div>
 
     <!-- Lista vacía (JS le quita d-none) -->
-    <div id="sin-favoritas" class="vacio text-center text-body-secondary p-5 d-none">
+    <div id="sin-favoritas" class="border border-dashed text-center text-body-secondary p-5 d-none">
       <h2 class="text-body">Pantalla en blanco</h2>
       <p>Todavía no tienes series en esta lista.</p>
-      <a href="index.html" class="btn-app btn-app--rojo d-inline-block text-decoration-none">Ir al catálogo</a>
+      <a href="index.html" class="btn btn-danger">Ir al catálogo</a>
     </div>
 
     <!-- Tarjetas: JS mete un <li class="col"> por serie dentro del <ul> (igual que en el catálogo) -->
     <section aria-labelledby="titulo-lista">
       <h2 id="titulo-lista" class="visually-hidden">Series de la lista</h2>
-      <ul id="favoritos" class="lista-series row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"></ul>
+      <ul id="favoritos" class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xxl-5 g-4"></ul>
     </section>
 
     <!-- ===== Planificador de maratón (reto personal) ===== -->
-    <section class="planificador mt-5 pt-4">
+    <section class="border-top border-4 mt-5 pt-4">
       <h2 class="display-5 mb-2">Planificador de maratón</h2>
       <p class="mb-4">Elige series de tus pendientes, cuántos episodios de cada una y a qué hora empiezas.</p>
 
@@ -93,41 +99,41 @@
         <form id="form-maraton" class="col-12 col-lg-7">
 
           <fieldset class="mb-4">
-            <legend class="dato text-uppercase small fw-semibold"><span class="badge bg-acento fs-6 me-2">1</span>Series de Pendientes</legend>
+            <legend class="dato text-uppercase small fw-semibold"><span class="badge text-bg-danger fs-6 me-2">1</span>Series de Pendientes</legend>
             <!--
-              JS mete una fila por serie de Pendientes:
-              <div class="fila-maraton" data-id="ID">
-                <input class="form-check-input" type="checkbox" id="maraton-ID" checked>
-                <label for="maraton-ID">NOMBRE <span class="dato small">· 45 min/ep.</span></label>
-                <input type="number" class="form-control bg-superficie" min="1" value="1" aria-label="Episodios de NOMBRE">
+              JS mete una fila (list-group-item) por serie de Pendientes:
+              <div class="list-group-item d-flex align-items-center gap-3" data-id="ID">
+                <input class="form-check-input mt-0" type="checkbox" id="maraton-ID" checked>
+                <label class="flex-grow-1" for="maraton-ID">NOMBRE <span class="dato small">· 45 min/ep.</span></label>
+                <input type="number" class="form-control campo-corto" min="1" value="1" aria-label="Episodios de NOMBRE">
               </div>
             -->
-            <div id="maraton-series" class="filas-maraton bg-superficie border"></div>
-            <p id="maraton-sin-series" class="vacio text-center text-body-secondary p-4 mb-0 d-none">No tienes series pendientes. Añade alguna desde el catálogo.</p>
+            <div id="maraton-series" class="list-group bg-body-tertiary"></div>
+            <p id="maraton-sin-series" class="border border-dashed text-center text-body-secondary p-4 mb-0 d-none">No tienes series pendientes. Añade alguna desde el catálogo.</p>
           </fieldset>
 
           <fieldset class="mb-4">
-            <legend class="dato text-uppercase small fw-semibold"><span class="badge bg-acento fs-6 me-2">2</span>Hora de inicio</legend>
-            <input type="time" class="form-control bg-superficie w-auto" id="maraton-inicio" value="20:00" aria-label="Hora de inicio">
+            <legend class="dato text-uppercase small fw-semibold"><span class="badge text-bg-danger fs-6 me-2">2</span>Hora de inicio</legend>
+            <input type="time" class="form-control w-auto" id="maraton-inicio" value="20:00" aria-label="Hora de inicio">
           </fieldset>
 
           <fieldset class="mb-4">
-            <legend class="dato text-uppercase small fw-semibold"><span class="badge bg-acento fs-6 me-2">3</span>Pausas (opcional)</legend>
+            <legend class="dato text-uppercase small fw-semibold"><span class="badge text-bg-danger fs-6 me-2">3</span>Pausas (opcional)</legend>
             <div class="d-flex flex-wrap align-items-center gap-2">
               <label for="maraton-pausa-min">Descanso de</label>
-              <input type="number" class="form-control bg-superficie campo-corto" id="maraton-pausa-min" min="0" value="10">
+              <input type="number" class="form-control campo-corto" id="maraton-pausa-min" min="0" value="10">
               <label for="maraton-pausa-cada">min cada</label>
-              <input type="number" class="form-control bg-superficie campo-corto" id="maraton-pausa-cada" min="1" value="3">
+              <input type="number" class="form-control campo-corto" id="maraton-pausa-cada" min="1" value="3">
               <span>episodios</span>
             </div>
           </fieldset>
 
-          <button type="submit" class="btn-app btn-app--rojo">Calcular maratón</button>
+          <button type="submit" class="btn btn-danger">Calcular maratón</button>
         </form>
 
         <!-- Resultado -->
         <div class="col-12 col-lg-5">
-          <div class="bg-superficie border p-4 h-100" aria-live="polite">
+          <div class="bg-body-tertiary border p-4 h-100" aria-live="polite">
             <div class="row g-3 mb-3">
               <div class="col-6">
                 <p class="dato text-uppercase small text-body-secondary mb-1">Duración total</p>
@@ -135,7 +141,7 @@
               </div>
               <div class="col-6">
                 <p class="dato text-uppercase small text-body-secondary mb-1">Terminas a las</p>
-                <p class="font-titulo fs-2 text-acento mb-0" id="maraton-fin">–</p>
+                <p class="font-titulo fs-2 text-danger mb-0" id="maraton-fin">–</p>
               </div>
               <div class="col-6">
                 <p class="dato text-uppercase small text-body-secondary mb-1">Episodios</p>
@@ -150,11 +156,11 @@
             <h3 class="fs-4">Horario</h3>
             <!--
               JS mete un <li> por serie o pausa:
-              <li><time>20:00</time> NOMBRE <span class="dato small">· 3 ep.</span></li>
-              <li class="horario__pausa"><time>22:15</time> Descanso <span class="dato small">· 10 min</span></li>
+              <li class="list-group-item d-flex gap-2"><time class="dato fw-bold text-danger">20:00</time> NOMBRE <span class="dato small">· 3 ep.</span></li>
+              <li class="list-group-item d-flex gap-2 fst-italic text-body-secondary"><time class="dato fw-bold">22:15</time> Descanso <span class="dato small">· 10 min</span></li>
             -->
-            <ol id="maraton-horario" class="horario list-unstyled border-top m-0">
-              <li class="text-body-secondary small border-0">Pulsa "Calcular maratón" para ver tu horario.</li>
+            <ol id="maraton-horario" class="list-group list-group-flush border-top">
+              <li class="list-group-item text-body-secondary small">Pulsa "Calcular maratón" para ver tu horario.</li>
             </ol>
           </div>
         </div>
@@ -163,27 +169,30 @@
   </main>
 
   <!-- ===== Modal de detalle (la misma que en index.html; la rellena modal.js) ===== -->
-  <div class="modal fade modal-app" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+  <div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
+      <div class="modal-content bg-body-tertiary">
         <div class="modal-header">
           <h2 class="modal-title fs-2" id="modal-titulo"></h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <!-- Aquí no se usa, pero está para que modal.js lo encuentre en las dos páginas -->
-        <p id="modal-motivo" class="bg-destacado border-bottom dato text-uppercase small px-3 py-2 mb-0 d-none"></p>
+        <p id="modal-motivo" class="text-bg-warning border-bottom dato text-uppercase small px-3 py-2 mb-0 d-none"></p>
         <div class="modal-body" id="modal-cuerpo"></div>
         <div class="modal-footer gap-2" id="modal-listas">
-          <button type="button" class="btn-app" data-lista="pendientes">+ Pendientes</button>
-          <button type="button" class="btn-app" data-lista="vistas">✓ Vistas</button>
-          <button type="button" class="btn-app btn-app--rojo" id="modal-favorito" data-lista="favoritas">♡ Favorita</button>
+          <input type="checkbox" class="btn-check" id="lista-pendientes" value="pendientes" autocomplete="off">
+          <label class="btn btn-outline-dark" for="lista-pendientes">+ Pendientes</label>
+          <input type="checkbox" class="btn-check" id="lista-vistas" value="vistas" autocomplete="off">
+          <label class="btn btn-outline-dark" for="lista-vistas">✓ Vistas</label>
+          <input type="checkbox" class="btn-check" id="lista-favoritas" value="favoritas" autocomplete="off">
+          <label class="btn btn-outline-danger" for="lista-favoritas">♥ Favorita</label>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Volver arriba: es un enlace a "#top", así sube sin JS (Bootstrap ya hace el scroll suave) -->
-  <a href="#top" class="btn-app position-fixed bottom-0 end-0 m-3 m-md-4 z-3 text-decoration-none" aria-label="Volver arriba">↑</a>
+  <a href="#top" class="btn btn-outline-dark position-fixed bottom-0 end-0 m-3 m-md-4 z-3" aria-label="Volver arriba">↑</a>
 
   <footer class="border-top mt-5 py-3 dato text-uppercase small text-body-secondary">
     <div class="container d-flex flex-wrap justify-content-between gap-2">

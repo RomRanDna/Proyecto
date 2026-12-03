@@ -58,9 +58,9 @@ Por cada bloque: qué elegí, por qué y qué alternativa descarté.
 - **Descarté:**
 
 ### 🖱️ Eventos
-- **Elegí:**
-- **Por qué:**
-- **Descarté:**
+- **Elegí:** `input` en el buscador (filtra al escribir), `change` en el desplegable de orden, `click` con **delegación** en la lista de tarjetas, `click` con delegación en los botones de género, y `keydown` (Esc limpia la búsqueda; Enter sobre una tarjeta enfocada abre la modal). El ♥ usa `stopPropagation()` + `return` para no abrir la modal.
+- **Por qué:** las tarjetas y los chips se crean y se borran en cada `renderizar()`, así que un solo listener en el contenedor sigue funcionando; con `closest()` sé qué se ha pulsado. `input` responde a cada letra, sin botón de buscar.
+- **Descarté:** un listener por tarjeta (se pierden al repintar) y `keyup` (`keydown` responde antes).
 
 ### 🧱 DOM y estado
 - **Elegí:** los datos viven en arrays (`seriesOriginales`, `seriesVisibles`). Una sola función, `renderizar()`, vacía la lista y la vuelve a pintar. Cada tarjeta la crea `crearTarjeta()` (`tarjetas.js`) con `createElement("li")` + template literal, y guarda su id en `data-id`.
@@ -73,9 +73,9 @@ Por cada bloque: qué elegí, por qué y qué alternativa descarté.
 - **Descarté:** guardar solo los `id` (Mis listas tendría que volver a pedir la API) y una clave por lista (tres lecturas en vez de una).
 
 ### 🎨 Interfaz y estilos
-- **Elegí:** Bootstrap 5.3.9 para la rejilla responsive, el menú plegable, la modal y la maquetación (clases como `d-flex`, `p-3`, `border`, `sticky-top`). En `css/styles.css` solo queda lo que Bootstrap no tiene: paleta, fuentes y componentes propios.
-- **Por qué:** con las variables `--bs-*` apuntando a mi paleta, las clases de Bootstrap ya usan mis colores y bordes, y el CSS propio es más corto. La cabecera es `sticky-top` y el botón "volver arriba" es un enlace a `#top`, sin JS.
-- **Descarté:** la alfa de Bootstrap 6 (no es estable y el enunciado pide Bootstrap 5) y escribir a mano en CSS márgenes y flex que Bootstrap ya trae.
+- **Elegí:** Bootstrap 5.3.9 para casi todo: rejilla responsive, `navbar`, `card` (tarjetas), `modal`, `badge`, `list-group` (planificador), `ratio` y `object-fit-cover` (pósters), botones `btn` y utilidades (`d-flex`, `p-3`, `border`, `sticky-top`, `min-vh-100`…). Los géneros son botones `btn` normales y el elegido lleva la clase `active` de Bootstrap; las pestañas de Mis listas y los botones de listas de la modal son **`btn-check`** (radio y checkbox de Bootstrap con aspecto de botón). El modo oscuro es el de Bootstrap 5.3 (`data-bs-theme="dark"`). En `css/styles.css` solo queda la paleta, las fuentes y los detalles propios (barras de ajuste, "en directo", carga, "sin señal", sombras duras).
+- **Por qué:** con las variables `--bs-*` apuntando a mi paleta, todas las clases de Bootstrap usan mis colores, bordes y fuentes (también `btn-danger`, `text-primary`, `bg-body-tertiary`…), así el CSS propio es mucho más corto. Con `btn-check` el navegador marca el botón elegido y Bootstrap lo pinta: JS lee la opción con `e.target.value` y no tiene que mover clases ni usar `data-*` (el único `data-*` propio es `data-id` en la tarjeta). La cabecera es `sticky-top` y "volver arriba" es un enlace a `#top`, sin JS.
+- **Descarté:** la alfa de Bootstrap 6 (no es estable y el enunciado pide Bootstrap 5), clases de botón y de tarjeta propias (repetían lo que Bootstrap ya hace) y un atributo propio para el modo oscuro (Bootstrap 5.3 ya trae `data-bs-theme`).
 
 ## Tabla de métodos de array
 
@@ -85,8 +85,10 @@ Por cada bloque: qué elegí, por qué y qué alternativa descarté.
 | `join` | `tarjetas.js` · `crearTarjeta()` | Unir los géneros en un texto con " · " | No (devuelve un texto nuevo) |
 | `find` | `catalogo.js` · clic en la lista | Buscar la serie pulsada por su `id` | No (devuelve el elemento) |
 | `some` | `storage.js` · `estaEnLista()` | Saber si una serie ya está en una lista | No (devuelve true/false) |
-| `filter` | `storage.js` · `alternarEnLista()` | Quitar una serie de una lista | No (devuelve un array nuevo) |
-| | | | |
+| `filter` | `storage.js` · `alternarEnLista()` y `catalogo.js` · `obtenerSeriesVisibles()` | Quitar una serie de una lista; quedarme con las series del género y nombre buscados | No (devuelve un array nuevo) |
+| `sort` | `catalogo.js` · `obtenerSeriesVisibles()` | Ordenar por nombre (`localeCompare`) o puntuación (`?? 0` para las que no tienen nota) | **Sí**: por eso ordeno el array nuevo de `filter` y nunca `seriesOriginales` |
+| `includes` | `catalogo.js` · `obtenerSeriesVisibles()` | Saber si una serie tiene el género elegido (en el array `genres`) | No (devuelve true/false) |
+| `flatMap` | `catalogo.js` · `pintarGeneros()` | Juntar los géneros de todas las series en un solo array (luego `new Set` + spread quita los repetidos) | No (devuelve un array nuevo) |
 
 ---
 
@@ -143,6 +145,7 @@ Todas las variables están en `:root`, en el bloque 1 de `css/styles.css`. Cambi
 | Estructura inicial (carpetas, HTML base con Bootstrap enlazado, esqueleto de archivos JS con TODOs) | Organizar el proyecto según la guía. |
 | Maquetación HTML de las dos páginas y `css/styles.css` | Propuesta de paleta, tipografías y estilo "revista de programación de TV", y su maquetación con Bootstrap. Después, simplificar el CSS usando clases de Bootstrap, la cabecera fija (`sticky-top`) y el botón "volver arriba". Revisé y ajusté: … |
 | Revisión de mi JS | Encontrar fallos en mi código: me daba pistas y tareas, y yo lo corregía (por ejemplo, la nota `null`, los géneros vacíos y el `innerHTML +=` en `tarjetas.js`). |
+| Corrección de `catalogo.js` | Yo había escrito el filtro, el orden y los eventos; la IA corrigió los fallos: `value` en vez de `textContent`, `localeCompare` para ordenar texto, `?? 0` para las notas `null`, `dataset.genero` en los chips, `Number` + `===` con el `data-id`, y añadió Enter sobre la tarjeta, "sin resultados" y "Reintentar". |
 | Comentarios `// Decisión:` | Redactarlos de forma corta a partir de lo que yo había elegido. |
 | `PLAN.md` y este README | Organizar las tareas por día y la plantilla de las secciones. |
 

@@ -2,29 +2,20 @@
 // modal.js · Modal de detalle (la usan las dos páginas)
 // Bloque: 🧱 DOM y estado · 🖱️ Eventos
 // =========================================================
-// Va después de storage.js y tarjetas.js, y antes de catalogo.js / favoritos.js.
-// Cada página tiene su propia renderizar(): modal.js llama a la de la página en la que esté.
+// renderizar() es la de la página en la que estés (catálogo o Mis listas).
 
-// Decisión: … , porque … (y no … , porque …)
+// Decisión: modal.js aparte, porque la modal está en las dos páginas (y no en catalogo.js, porque Mis listas no la tendría).
 
 // La serie que se ve ahora en la modal (la usan los botones de listas).
 let serieAbierta = null;
 
-// TODO: abrirModal(serie)
-//  - Guardar la serie en serieAbierta.
-//  - Rellenar #modal-titulo y #modal-cuerpo (template literal; ejemplo en index.html).
-//    summary viene con etiquetas HTML (<p>, <b>) de la API.
-//  - Ocultar #modal-motivo (classList.add("d-none")).
-//  - Marcar los botones de #modal-listas: para cada [data-lista],
-//    classList.toggle("en-lista", estaEnLista(boton.dataset.lista, serie.id)).
-//  - Abrir: bootstrap.Modal.getOrCreateInstance("#modal-detalle").show()
-
+// Abre la modal con los datos de una serie.
 function abrirModal(serie) {
-
+    // TODO: serieAbierta = serie.
+    // TODO: rellenar #modal-titulo y #modal-cuerpo con un template literal (ejemplo en index.html).
+    // TODO: ocultar #modal-motivo (añadir d-none; solo lo enseña "¿Qué veo hoy?").
+    // TODO: cada checkbox de #modal-listas (forEach): input.checked = estaEnLista(input.value, serie.id).
+    // TODO: bootstrap.Modal.getOrCreateInstance("#modal-detalle").show();
 };
 
-// TODO: "click" con DELEGACIÓN en #modal-listas
-//  - closest("[data-lista]") → si es null, return.
-//  - alternarEnLista(boton.dataset.lista, serieAbierta)
-//  - boton.classList.toggle("en-lista")
-//  - renderizar()   ← repinta el catálogo o Mis listas, según la página
+// TODO: "change" con delegación en #modal-listas → alternarEnLista(e.target.value, serieAbierta) → renderizar().

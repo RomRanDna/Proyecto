@@ -11,23 +11,29 @@ function crearTarjeta(serie) {
 
     item.classList.add("col");
 
-    const generos = serie.genres.length !== 0 ? serie.genres.join(" ·   ") : "Sin géneros";
+    const generos = serie.genres.length !== 0 ? serie.genres.join(" · ") : "Sin géneros";
     const imagen = serie.image ? serie.image.medium : "img/sin-imagen.svg";
     const rating = serie.rating.average ? serie.rating.average : " - ";
+    // TODO: valor por defecto para serie.language (puede venir null), como los ternarios de arriba.
+    // TODO: favorita = estaEnLista("favoritas", serie.id) → con ternarios en el HTML de abajo:
+    //       border-danger en el <article>, btn-danger (y no btn-light) en el botón, ♥ (y no ♡)
+    //       y aria-label "Quitar … de favoritas".
 
     item.innerHTML = `
-        <article class="tarjeta-serie" data-id="${serie.id}" tabindex="0">
-            <div class="tarjeta-serie__poster">
-                <img src="${imagen}" alt="Póster de ${serie.name}" loading="lazy">
-                <span class="tarjeta-serie__nota">★ ${rating}</span>
-                <button type="button" class="btn-fav" data-accion="favorito" aria-label="Añadir ${serie.name} a favoritas">♡</button>
+        <article class="card tarjeta h-100 bg-body-tertiary" data-id="${serie.id}" tabindex="0">
+            <div class="position-relative border-bottom">
+                <div class="ratio ratio-poster bg-dark">
+                    <img src="${imagen}" class="object-fit-cover" alt="Póster de ${serie.name}" loading="lazy">
+                </div>
+                <span class="badge text-bg-warning border border-dark position-absolute top-0 end-0 m-2">★ ${rating}</span>
+                <button type="button" class="btn btn-light btn-sm position-absolute top-0 start-0 m-2" aria-label="Añadir ${serie.name} a favoritas">♡</button>
             </div>
-            <div class="tarjeta-serie__cuerpo">
-                <h2 class="tarjeta-serie__titulo">${serie.name}</h2>
-                <p class="tarjeta-serie__generos">${generos}</p>
-                <p class="tarjeta-serie__meta dato">${serie.language}</p>
+            <div class="card-body d-flex flex-column gap-1">
+                <h2 class="card-title fs-4 mb-0">${serie.name}</h2>
+                <p class="dato small text-uppercase text-primary mb-0">${generos}</p>
+                <p class="dato small text-body-secondary border-top border-1 border-dashed mt-auto pt-2 mb-0">${serie.language}</p>
             </div>
-         </article>
+        </article>
     `;
 
     return item;

@@ -2,19 +2,15 @@
    SeriesApp · Estilos propios
    Estilo: revista de programación de TV en papel.
 
-   La maquetación (espacios, flex, rejilla, tamaños de texto…) se hace
-   con clases de Bootstrap en el HTML. Aquí solo queda lo que Bootstrap
-   no tiene: la paleta, las fuentes y los componentes propios.
+   Casi todo se hace con clases de Bootstrap en el HTML (btn, card,
+   badge, list-group, btn-check, ratio, utilidades…). Aquí solo queda:
 
    1. Paleta y tipografía  ← el ÚNICO sitio donde se cambian
-   2. Puente con Bootstrap
-   3. Utilidades propias (colores y fuentes)
-   4. Base y botones
-   5. Navegación
-   6. Catálogo (chips, estados)
-   7. Tarjetas
-   8. Modal
-   9. Mis listas y planificador
+   2. Puente con Bootstrap (sus variables apuntan a mi paleta)
+   3. Base
+   4. Botones de Bootstrap con el estilo de la app
+   5. Detalles propios (barras, "en directo", carga, sin señal)
+   6. Tarjetas, modal y planificador
    ========================================================= */
 
 
@@ -32,147 +28,175 @@
   --color-secundario: #2b44b5;   /* azul: géneros, filtro activo */
   --color-destacado: #edb431;    /* mostaza: puntuación */
   --color-verde: #3e8e5a;        /* solo para las barras de ajuste */
-  --color-tinta-fija: #1a1712;   /* negro que no cambia con el tema */
-  --color-papel-fijo: #efe8da;   /* claro que no cambia con el tema */
+  --color-fondo-rgb: 239, 232, 218;       /* los mismos en RGB: algunas clases de */
+  --color-superficie-rgb: 251, 247, 239;  /* Bootstrap (bg-body-tertiary) los piden así */
 
   --fuente-titulos: "Anton", Impact, sans-serif;
   --fuente-texto: "IBM Plex Sans", system-ui, sans-serif;
   --fuente-datos: "IBM Plex Mono", Consolas, monospace;
 }
 
-/* Modo oscuro: JS pone data-tema="oscuro" en <html>. Solo cambian variables. */
-[data-tema="oscuro"] {
+/* Modo oscuro de Bootstrap 5.3: JS pone data-bs-theme="dark" en <html>. Solo cambian variables. */
+[data-bs-theme="dark"] {
   --color-fondo: #15130f;
   --color-superficie: #221f19;
   --color-texto: #f1eadb;
   --color-texto-suave: #a59d8c;
+  --color-fondo-rgb: 21, 19, 15;
+  --color-superficie-rgb: 34, 31, 25;
 }
 
 
 /* =========================================================
    2. PUENTE CON BOOTSTRAP
-   Las clases de Bootstrap (.border, .text-body-secondary, kbd,
-   form-control…) leen estas variables, así que usan mi paleta.
+   Las clases de Bootstrap leen estas variables, así que usan mi paleta:
+   bg-danger / text-danger = rojo, text-primary = azul, text-bg-warning =
+   mostaza, bg-dark = tinta, bg-body-tertiary = superficie, .border = 2px de tinta.
    ========================================================= */
 :root,
-[data-tema="oscuro"] {
+[data-bs-theme="dark"] {
   --bs-body-bg: var(--color-fondo);
+  --bs-body-bg-rgb: var(--color-fondo-rgb);
   --bs-body-color: var(--color-texto);
   --bs-body-font-family: var(--fuente-texto);
   --bs-emphasis-color: var(--color-texto);
   --bs-secondary-color: var(--color-texto-suave);   /* .text-body-secondary */
+  --bs-tertiary-bg: var(--color-superficie);        /* .bg-body-tertiary */
+  --bs-tertiary-bg-rgb: var(--color-superficie-rgb);
   --bs-link-color: var(--color-secundario);
   --bs-link-color-rgb: 43, 68, 181;
   --bs-link-hover-color: var(--color-acento);
-  --bs-border-color: var(--color-texto);            /* .border = 2px de tinta */
+  --bs-border-color: var(--color-texto);
+  --bs-border-color-translucent: var(--color-texto); /* bordes de card y modal */
   --bs-border-width: 2px;
-  --bs-border-radius: 0;                            /* esquinas rectas en todo */
+  --bs-border-radius: 0;                             /* esquinas rectas en todo */
   --bs-border-radius-sm: 0;
   --bs-border-radius-lg: 0;
+  --bs-border-radius-pill: 0;
   --bs-focus-ring-color: transparent;
 }
 
-
-/* =========================================================
-   3. UTILIDADES PROPIAS (las que Bootstrap no tiene con mi paleta)
-   ========================================================= */
-.bg-superficie { background-color: var(--color-superficie); }
-.bg-acento     { background-color: var(--color-acento); color: #fff; }
-.bg-destacado  { background-color: var(--color-destacado); color: var(--color-tinta-fija); }
-.text-acento   { color: var(--color-acento); }
-
-.font-titulo {                   /* Anton: titulares y números grandes */
-  font-family: var(--fuente-titulos);
-  line-height: 1;
-}
-
-.campo-corto { width: 5rem; }    /* inputs de números pequeños */
-
-.dato {                          /* IBM Plex Mono: datos, etiquetas, menús */
-  font-family: var(--fuente-datos);
-  letter-spacing: .05em;
+:root {
+  --bs-primary-rgb: 43, 68, 181;    /* azul */
+  --bs-danger-rgb: 214, 58, 36;     /* rojo */
+  --bs-warning-rgb: 237, 180, 49;   /* mostaza */
+  --bs-success-rgb: 62, 142, 90;    /* verde */
+  --bs-dark-rgb: 26, 23, 18;        /* tinta */
 }
 
 
 /* =========================================================
-   4. BASE Y BOTONES
+   3. BASE
    ========================================================= */
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main { flex: 1; }
-
-h1, h2, h3 {
+h1, h2, h3, .font-titulo {
   font-family: var(--fuente-titulos);
   font-weight: 400;              /* Anton ya es gruesa */
   text-transform: uppercase;
   line-height: 1;
 }
 
-::selection { background: var(--color-destacado); color: var(--color-tinta-fija); }
+.dato {                          /* IBM Plex Mono: datos, etiquetas, menús */
+  font-family: var(--fuente-datos);
+  letter-spacing: .05em;
+}
+
+.campo-corto { width: 5rem; }    /* inputs de números pequeños */
+
+.border-dashed { --bs-border-style: dashed; }   /* Bootstrap no trae borde discontinuo */
+
+::selection { background: var(--color-destacado); color: var(--color-texto); }
 
 :focus-visible { outline: 3px solid var(--color-secundario); outline-offset: 2px; }
 
-/* Campos de formulario de Bootstrap con la sombra dura de la app */
 .form-control:focus,
 .form-select:focus {
   border-color: var(--color-secundario);
   box-shadow: 3px 3px 0 var(--color-secundario);
 }
 
-[data-tema="oscuro"] .form-select {
-  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f1eadb' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
-}
-
-/* Botón propio: borde de tinta y sombra dura */
-.btn-app {
-  font-family: var(--fuente-datos);
-  font-size: .85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  border: 2px solid var(--color-texto);
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  padding: .5rem 1rem;
-  box-shadow: 3px 3px 0 var(--color-texto);
-  transition: transform .12s, box-shadow .12s;
-}
-
-.btn-app:hover  { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-texto); }
-.btn-app:active { transform: translate(3px, 3px);   box-shadow: none; }
-
-.btn-app--rojo { background: var(--color-acento); color: #fff; }
-
-/* Botón de una lista en la que la serie YA está (JS: classList .en-lista) */
-.btn-app.en-lista { background: var(--color-secundario); color: #fff; }
-
-
-/* =========================================================
-   5. NAVEGACIÓN
-   ========================================================= */
-.nav-app {
-  background: var(--color-tinta-fija);
-  --bs-navbar-color: var(--color-papel-fijo);
-  --bs-navbar-hover-color: var(--color-destacado);
-  --bs-navbar-active-color: var(--color-papel-fijo);
-  --bs-navbar-brand-color: var(--color-papel-fijo);
-  --bs-navbar-brand-hover-color: var(--color-papel-fijo);
-  --bs-navbar-toggler-border-color: var(--color-papel-fijo);
-  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23efe8da' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-
-[data-tema="oscuro"] .nav-app { background: #000; }
-
-.nav-app .nav-link.active { box-shadow: inset 0 -3px 0 var(--color-acento); }
+.form-check-input:checked { background-color: var(--color-acento); border-color: var(--color-acento); }
 
 /* Botón de tema: el icono lo elige el CSS según el tema */
 .icono-sol { display: none; }
-[data-tema="oscuro"] .icono-luna { display: none; }
-[data-tema="oscuro"] .icono-sol  { display: inline; }
+[data-bs-theme="dark"] .icono-luna { display: none; }
+[data-bs-theme="dark"] .icono-sol  { display: inline; }
+
+
+/* =========================================================
+   4. BOTONES DE BOOTSTRAP CON EL ESTILO DE LA APP
+   Decisión: cambiar las variables --bs-btn-* de .btn, porque así todos los
+   botones de Bootstrap (y btn-check) tienen mi estilo (y no una clase de
+   botón propia, porque repetiría lo que Bootstrap ya hace).
+   ========================================================= */
+.btn {
+  --bs-btn-font-family: var(--fuente-datos);
+  --bs-btn-font-size: .85rem;
+  --bs-btn-font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  box-shadow: 3px 3px 0 var(--color-texto);   /* sombra dura de impreso */
+  transition: transform .12s, box-shadow .12s, background-color .12s, color .12s;
+}
+
+.btn:hover  { transform: translate(-1px, -1px); }
+.btn:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* Botones pequeños (chips de género, ♥) y grupos: sin sombra */
+.btn-sm,
+.btn-group > .btn { box-shadow: none; --bs-btn-font-size: .75rem; }
+
+/* Normal: tinta. Elegido (btn-check marcado): azul */
+.btn-outline-dark {
+  --bs-btn-color: var(--color-texto);
+  --bs-btn-bg: var(--color-superficie);
+  --bs-btn-border-color: var(--color-texto);
+  --bs-btn-hover-color: var(--color-fondo);
+  --bs-btn-hover-bg: var(--color-texto);
+  --bs-btn-hover-border-color: var(--color-texto);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--color-secundario);
+  --bs-btn-active-border-color: var(--color-texto);
+}
+
+/* Acción principal: rojo */
+.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-acento);
+  --bs-btn-border-color: var(--color-texto);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--color-acento);
+  --bs-btn-hover-border-color: var(--color-texto);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--color-acento);
+  --bs-btn-active-border-color: var(--color-texto);
+}
+
+/* Favorita en la modal: tinta; marcada, rojo */
+.btn-outline-danger {
+  --bs-btn-color: var(--color-texto);
+  --bs-btn-bg: var(--color-superficie);
+  --bs-btn-border-color: var(--color-texto);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--color-acento);
+  --bs-btn-hover-border-color: var(--color-texto);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--color-acento);
+  --bs-btn-active-border-color: var(--color-texto);
+}
+
+/* ♥ de la tarjeta sin marcar (encima del póster: siempre claro) */
+.btn-light {
+  --bs-btn-color: #1a1712;
+  --bs-btn-bg: #fbf7ef;
+  --bs-btn-border-color: #1a1712;
+  --bs-btn-hover-bg: #fbf7ef;
+  --bs-btn-hover-border-color: #1a1712;
+}
+
+
+/* =========================================================
+   5. DETALLES PROPIOS
+   ========================================================= */
 
 /* Barras de ajuste de color bajo la navegación */
 .barras-ajuste {
@@ -184,9 +208,6 @@ h1, h2, h3 {
     var(--color-acento) 0 71.4%, var(--color-texto-suave) 0 85.68%,
     var(--color-texto) 0 100%);
 }
-
-/* Título grande de cada página (el único <h1>) */
-.titulo-pagina { font-size: clamp(2.8rem, 9vw, 6rem); }
 
 /* Punto rojo parpadeante de "en directo" delante del antetítulo */
 .en-directo::before {
@@ -201,36 +222,6 @@ h1, h2, h3 {
 }
 
 @keyframes parpadeo { 50% { opacity: .15; } }
-
-
-/* =========================================================
-   6. CATÁLOGO
-   ========================================================= */
-
-/* Banner "¿Qué veo hoy?" */
-.que-veo {
-  background: var(--color-tinta-fija);
-  color: var(--color-papel-fijo);
-  border-left: 12px solid var(--color-destacado) !important;
-}
-
-[data-tema="oscuro"] .que-veo { background: #000; }
-
-.que-veo .btn-app { border-color: var(--color-papel-fijo); box-shadow: 3px 3px 0 var(--color-destacado); }
-
-/* Chips de género (JS: classList .activo en el elegido) */
-.chip-genero {
-  font-family: var(--fuente-datos);
-  font-size: .75rem;
-  text-transform: uppercase;
-  border: 1.5px solid var(--color-texto);
-  background: transparent;
-  color: var(--color-texto);
-  padding: .2rem .6rem;
-}
-
-.chip-genero:hover  { background: var(--color-texto); color: var(--color-fondo); }
-.chip-genero.activo { background: var(--color-secundario); border-color: var(--color-secundario); color: #fff; }
 
 /* Cargando: barras de señal que suben y bajan */
 .sintonizando {
@@ -265,195 +256,35 @@ h1, h2, h3 {
     var(--color-superficie);
 }
 
-/* Lista vacía: borde discontinuo (Bootstrap no tiene borde discontinuo) */
-.vacio { border: 2px dashed var(--color-texto-suave); }
-
 
 /* =========================================================
-   7. TARJETAS
-   (el HTML lo genera el JS: ver el ejemplo en index.html)
+   6. TARJETAS, MODAL Y PLANIFICADOR
    ========================================================= */
-.lista-series { list-style: none; padding-left: 0; }
 
-.tarjeta-serie {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-superficie);
-  border: 2px solid var(--color-texto);
+/* Tarjeta (.card de Bootstrap): se "levanta" al pasar el ratón */
+.tarjeta {
   cursor: pointer;
   transition: transform .15s, box-shadow .15s;
 }
 
-.tarjeta-serie:hover,
-.tarjeta-serie:focus-visible {
+.tarjeta:hover,
+.tarjeta:focus-visible {
   transform: translate(-3px, -3px);
   box-shadow: 5px 5px 0 var(--color-texto);
 }
 
-.tarjeta-serie__poster {
-  position: relative;
-  aspect-ratio: 210 / 295;       /* proporción de image.medium */
-  border-bottom: 2px solid var(--color-texto);
-  background: var(--color-tinta-fija);
-}
+/* Proporción de los pósters de TVMaze (210 × 295) para .ratio de Bootstrap */
+.ratio-poster { --bs-aspect-ratio: 140.5%; }
 
-.tarjeta-serie__poster img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  filter: saturate(.85);
-}
+/* Modal: sombra dura roja */
+.modal-content { box-shadow: 8px 8px 0 var(--color-acento); }
 
-.tarjeta-serie:hover img { filter: none; }
+/* Listas (list-group) sobre el panel: fondo transparente */
+.list-group { --bs-list-group-bg: transparent; --bs-list-group-color: inherit; }
 
-/* Puntuación: arriba a la derecha, en amarillo */
-.tarjeta-serie__nota {
-  position: absolute;
-  top: .5rem;
-  right: .5rem;
-  padding: .1rem .4rem;
-  background: var(--color-destacado);
-  color: var(--color-tinta-fija);
-  border: 2px solid var(--color-tinta-fija);
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  font-weight: 700;
-}
-
-/* Favorito: arriba a la izquierda */
-.btn-fav {
-  position: absolute;
-  top: .5rem;
-  left: .5rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 2px solid var(--color-tinta-fija);
-  background: #fbf7ef;
-  color: var(--color-tinta-fija);
-  font-size: 1.1rem;
-}
-
-.tarjeta-serie__cuerpo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
-  padding: .75rem .85rem .9rem;
-}
-
-.tarjeta-serie__titulo { font-size: 1.35rem; margin: 0; }
-
-.tarjeta-serie__generos {
-  margin: 0;
-  font-family: var(--fuente-datos);
-  font-size: .72rem;
-  text-transform: uppercase;
-  color: var(--color-secundario);
-}
-
-.tarjeta-serie__meta {
-  margin: auto 0 0;              /* empuja la línea al fondo de la tarjeta */
-  padding-top: .4rem;
-  border-top: 1px dashed var(--color-texto-suave);
-  color: var(--color-texto-suave);
-  font-size: .8rem;
-}
-
-/* Favorita (JS: classList .favorita en la tarjeta) */
-.favorita { border-color: var(--color-acento); box-shadow: inset 0 6px 0 var(--color-acento); }
-.favorita .btn-fav { background: var(--color-acento); border-color: var(--color-acento); color: #fff; }
-
-
-/* =========================================================
-   8. MODAL (el contenido lo genera el JS)
-   ========================================================= */
-.modal-app {
-  --bs-modal-bg: var(--color-superficie);
-  --bs-modal-border-color: var(--color-texto);
-  --bs-modal-border-width: 2px;
-  --bs-modal-header-border-color: var(--color-texto);
-  --bs-modal-footer-border-color: var(--color-texto);
-}
-
-.modal-app .modal-content { box-shadow: 8px 8px 0 var(--color-acento); }
-
-[data-tema="oscuro"] .modal-app .btn-close { filter: invert(1); }
-
-/* <dl class="ficha"> con los datos de la serie */
-.ficha {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .35rem 1rem;
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-}
-
-.ficha dt { color: var(--color-texto-suave); font-weight: 400; text-transform: uppercase; }
-.ficha dd { margin: 0; }
-
-
-/* =========================================================
-   9. MIS LISTAS Y PLANIFICADOR (favoritos.html)
-   ========================================================= */
-
-/* Pestañas (JS: classList .activa en la elegida) */
-.pestana {
-  font-family: var(--fuente-datos);
-  font-size: .8rem;
-  text-transform: uppercase;
-  border: 2px solid var(--color-texto);
-  border-bottom: 0;
-  margin-right: -2px;            /* bordes compartidos */
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  padding: .55rem 1rem;
-}
-
-.pestana.activa { background: var(--color-texto); color: var(--color-fondo); }
-
-/* Separador doble antes del planificador */
-.planificador { border-top: 6px double var(--color-texto); }
-
-/* Filas de series del planificador (las genera el JS) */
-.filas-maraton:empty { display: none; }
-
-.fila-maraton {
-  display: grid;
-  grid-template-columns: auto 1fr 5rem;
-  align-items: center;
-  gap: .75rem;
-  padding: .6rem .85rem;
-}
-
-.fila-maraton + .fila-maraton { border-top: 1px dashed var(--color-texto-suave); }
-
-.form-check-input:checked { background-color: var(--color-acento); border-color: var(--color-acento); }
-
-/* Serie desmarcada: se apaga */
-.fila-maraton:has(.form-check-input:not(:checked)) label,
-.fila-maraton:has(.form-check-input:not(:checked)) input[type="number"] { opacity: .45; }
-
-/* Horario: hora a la izquierda, como una parrilla de TV */
-.horario li {
-  display: flex;
-  gap: .4rem;
-  align-items: baseline;
-  padding: .5rem 0;
-  border-bottom: 1px dashed var(--color-texto-suave);
-}
-
-.horario time {
-  flex: 0 0 3.6rem;
-  font-family: var(--fuente-datos);
-  font-weight: 700;
-  color: var(--color-acento);
-}
-
-.horario .horario__pausa,
-.horario .horario__pausa time { color: var(--color-texto-suave); font-style: italic; }
+/* Planificador: serie desmarcada, se apaga */
+.list-group-item:has(.form-check-input:not(:checked)) label,
+.list-group-item:has(.form-check-input:not(:checked)) input[type="number"] { opacity: .45; }
 
 
 /* Menos movimiento si el usuario lo pide en su sistema */

@@ -4,30 +4,28 @@
 
 // ---------- ESTADO ----------
 
-let favoritos = leerListas();
-
+// Las tres listas guardadas en localStorage.
+let listas = leerListas();
+let listaActiva = "favoritas";   // la pestaña elegida
 const lista = document.querySelector("#favoritos");
-const catalogo = document.querySelector("#catalogo");
-const liCatalogo = document.querySelectorAll("li");
+const sinFavoritas = document.querySelector("#sin-favoritas");
 
 // ---------- PINTAR ----------
-// TODO: pintarFavoritos()
-//  - Si no hay favoritas: mostrar #sin-favoritas (classList) y vaciar la lista.
-//  - Si hay: tarjetas con map + crearTarjeta.
-//  - #total-favoritas → length
-//  - #media-favoritas → media de rating.average
-//      (pista: reduce; cuidado con las que tienen rating null y con dividir entre 0)
 
-
+// Pinta las tarjetas de la lista elegida (o el mensaje si está vacía).
 function renderizar() {
+    // TODO: lista[...] → listas[...] en el toggle y en el forEach (lista es el <ul>, listas son los datos).
+    // TODO: #total-favoritas → length.
+    // TODO: #media-favoritas → reduce de rating.average (?? 0), entre length (si es 0, no dividas) → toFixed(1).
+    // TODO: #num-favoritas, #num-pendientes, #num-vistas → length de cada lista.
 
-    if (favoritos.favoritos.length === 0) {
-        document.querySelector("#sin-favoritas").classList.toggle("d-none");
-    }
+    listas = leerListas();
+
+    sinFavoritas.classList.toggle("d-none", listas[listaActiva].length !== 0);
 
     lista.innerHTML = "";
 
-    favoritos.favoritos.forEach(serie => {    
+    listas[listaActiva].forEach(serie => {    
 
         lista.appendChild(crearTarjeta(serie));
 
@@ -36,14 +34,16 @@ function renderizar() {
 }
 
 // ---------- EVENTOS ----------
-// TODO: "click" con delegación en #favoritos → quitar favorita
-//       → guardar → volver a pintar.
 
+// Clic en una tarjeta: el ♥ la quita de la lista; el resto abre la modal.
 lista.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-accion='favorito']");
+    const btn = e.target.closest("button");   // el único botón de la tarjeta es el ♥
+    // TODO: buscar la serie: closest("[data-id]").dataset.id → find en listas[listaActiva] (== como en catalogo.js).
+    // TODO: si no es el ♥ (btn === null) → abrirModal(serie) y return (en vez de solo return).
     if (btn === null) return;
 
-    const tarjeta = btn.closest(".tarjeta-serie");
+    // TODO: cambiar estas dos líneas por alternarEnLista(listaActiva, serie): toggle("favorita") se pierde al repintar.
+    const tarjeta = btn.closest(".card");
     tarjeta.classList.toggle("favorita");
     renderizar();
 
@@ -51,17 +51,15 @@ lista.addEventListener("click", (e) => {
 
 
 // ---------- PESTAÑAS DE LISTAS ----------
-// TODO: click con DELEGACIÓN en #pestanas → dataset.lista → listaActiva →
-//       mover .activa con classList → pintarFavoritos()
-//       #num-favoritas, #num-pendientes, #num-vistas → length de cada lista.
+// TODO: "change" con delegación en #pestanas → listaActiva = e.target.value → renderizar().
 
 // ---------- PLANIFICADOR DE MARATÓN (reto personal) ----------
 // TODO: pintarPlanificador()
-//  - Una .fila-maraton por serie de Pendientes (ejemplo en favoritos.html).
+//  - Una fila (list-group-item) por serie de Pendientes (ejemplo en favoritos.html).
 //  - Si Pendientes está vacía → quitar d-none a #maraton-sin-series.
 //
 // TODO: "submit" en #form-maraton (event.preventDefault()) → calcularMaraton()
-//  - Filas marcadas: filter de las .fila-maraton con el checkbox checked.
+//  - Filas marcadas: filter de las filas con el checkbox checked.
 //  - Pasar cada fila a { nombre, episodios, minutos } (map).
 //    minutos = averageRuntime ?? 45  (puede venir null)
 //  - Total de minutos con reduce.
