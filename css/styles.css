@@ -3,14 +3,14 @@
    Estilo: revista de programación de TV en papel.
 
    Casi todo se hace con clases de Bootstrap en el HTML (btn, card,
-   badge, list-group, btn-check, ratio, utilidades…). Aquí solo queda:
+   badge, btn-check, ratio, utilidades…). Aquí solo queda:
 
    1. Paleta y tipografía  ← el ÚNICO sitio donde se cambian
    2. Puente con Bootstrap (sus variables apuntan a mi paleta)
    3. Base
    4. Botones de Bootstrap con el estilo de la app
    5. Detalles propios (barras, "en directo", carga, sin señal)
-   6. Tarjetas, modal y planificador
+   6. Tarjetas y modal
    ========================================================= */
 
 
@@ -25,8 +25,8 @@
   --color-texto: #1a1712;        /* tinta */
   --color-texto-suave: #6b6455;  /* datos secundarios */
   --color-acento: #d63a24;       /* rojo "en directo" */
-  --color-secundario: #2b44b5;   /* azul: géneros, filtro activo */
-  --color-destacado: #edb431;    /* mostaza: puntuación */
+  --color-secundario: #2b44b5;   /* azul: géneros, foco */
+  --color-destacado: #edb431;    /* mostaza: puntuación, botón activo */
   --color-verde: #3e8e5a;        /* solo para las barras de ajuste */
   --color-fondo-rgb: 239, 232, 218;       /* los mismos en RGB: algunas clases de */
   --color-superficie-rgb: 251, 247, 239;  /* Bootstrap (bg-body-tertiary) los piden así */
@@ -100,8 +100,6 @@ h1, h2, h3, .font-titulo {
   letter-spacing: .05em;
 }
 
-.campo-corto { width: 5rem; }    /* inputs de números pequeños */
-
 .border-dashed { --bs-border-style: dashed; }   /* Bootstrap no trae borde discontinuo */
 
 ::selection { background: var(--color-destacado); color: var(--color-texto); }
@@ -114,12 +112,13 @@ h1, h2, h3, .font-titulo {
   box-shadow: 3px 3px 0 var(--color-secundario);
 }
 
-.form-check-input:checked { background-color: var(--color-acento); border-color: var(--color-acento); }
-
-/* Botón de tema: el icono lo elige el CSS según el tema */
+/* Botón de tema: el icono lo elige el CSS según el tema de <html> */
+/* html delante: el <nav> también tiene data-bs-theme="dark" y sin él siempre saldría el sol */
 .icono-sol { display: none; }
-[data-bs-theme="dark"] .icono-luna { display: none; }
-[data-bs-theme="dark"] .icono-sol  { display: inline; }
+html[data-bs-theme="dark"] .icono-luna { display: none; }
+html[data-bs-theme="dark"] .icono-sol  { display: inline; }
+/* Cuadrado de tamaño fijo: ☾ y ☀ miden distinto y el botón cambiaba de tamaño al alternar */
+#btn-tema { width: 2rem; height: 2rem; padding: 0; }
 
 
 /* =========================================================
@@ -145,7 +144,7 @@ h1, h2, h3, .font-titulo {
 .btn-sm,
 .btn-group > .btn { box-shadow: none; --bs-btn-font-size: .75rem; }
 
-/* Normal: tinta. Elegido (btn-check marcado): azul */
+/* Normal: tinta. Elegido (activo o btn-check marcado): mostaza, como la puntuación */
 .btn-outline-dark {
   --bs-btn-color: var(--color-texto);
   --bs-btn-bg: var(--color-superficie);
@@ -153,8 +152,8 @@ h1, h2, h3, .font-titulo {
   --bs-btn-hover-color: var(--color-fondo);
   --bs-btn-hover-bg: var(--color-texto);
   --bs-btn-hover-border-color: var(--color-texto);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--color-secundario);
+  --bs-btn-active-color: #1a1712;   /* tinta fija: la mostaza es clara también en modo oscuro */
+  --bs-btn-active-bg: var(--color-destacado);
   --bs-btn-active-border-color: var(--color-texto);
 }
 
@@ -184,7 +183,7 @@ h1, h2, h3, .font-titulo {
   --bs-btn-active-border-color: var(--color-texto);
 }
 
-/* ♥ de la tarjeta sin marcar (encima del póster: siempre claro) */
+/* ♥ de la tarjeta (encima del póster: siempre claro; el icono va en rojo con text-danger) */
 .btn-light {
   --bs-btn-color: #1a1712;
   --bs-btn-bg: #fbf7ef;
@@ -258,7 +257,7 @@ h1, h2, h3, .font-titulo {
 
 
 /* =========================================================
-   6. TARJETAS, MODAL Y PLANIFICADOR
+   6. TARJETAS Y MODAL
    ========================================================= */
 
 /* Tarjeta (.card de Bootstrap): se "levanta" al pasar el ratón */
@@ -278,13 +277,6 @@ h1, h2, h3, .font-titulo {
 
 /* Modal: sombra dura roja */
 .modal-content { box-shadow: 8px 8px 0 var(--color-acento); }
-
-/* Listas (list-group) sobre el panel: fondo transparente */
-.list-group { --bs-list-group-bg: transparent; --bs-list-group-color: inherit; }
-
-/* Planificador: serie desmarcada, se apaga */
-.list-group-item:has(.form-check-input:not(:checked)) label,
-.list-group-item:has(.form-check-input:not(:checked)) input[type="number"] { opacity: .45; }
 
 
 /* Menos movimiento si el usuario lo pide en su sistema */

@@ -1,11 +1,15 @@
 // =========================================================
-// catalogo.js · Lógica de index.html
+// catalogo.js · Lógica de index.html (catálogo y "¿Qué veo hoy?")
+// Usa abrirModal() de modal.js (ahí están también los botones de listas de la modal).
 // =========================================================
 
-let seriesOriginales = [];
-let seriesVisibles = [];
+// ---------- ESTADO ----------
+// Decisión: guardo el estado en variables y repinto con renderizar(), porque así la pantalla sale siempre de los datos (y no leer el DOM, porque se desincroniza).
+
+let seriesOriginales = [];   // todas las series de la API, sin tocar
+let seriesVisibles = [];     // las que se ven tras buscar, filtrar y ordenar
 let textoBusqueda = "";
-let generoActivo = "Todos"; 
+let generoActivo = "Todos";
 let ordenActivo = "nombreAZ";
 
 // ---------- REFERENCIAS AL DOM ----------
@@ -15,9 +19,9 @@ const contador = document.querySelector("#contador-series");
 const buscador = document.querySelector("#buscador");
 const orden = document.querySelector("#orden");
 const generos = document.querySelector("#generos");
-let btnGeneros = [];
+let btnGeneros = [];   // se rellena en pintarGeneros(), cuando ya existen los botones
 const sinResultados = document.querySelector("#sin-resultados");
-const btnQueVeo = document.querySelector("#btn-que-veo")
+const btnQueVeo = document.querySelector("#btn-que-veo");
 
 // ---------- CÁLCULO DE LO QUE SE VE ----------
 
@@ -43,7 +47,7 @@ function buscarSerie(element) {
 
 // ---------- PINTAR ----------
 
-// Pinta las tarjetas de seriesVisibles y actualiza el contador.
+// Pinta las tarjetas de seriesVisibles, marca el género elegido y actualiza el contador.
 // Decisión: una sola función que vacía y vuelve a pintar la lista, porque así la pantalla siempre refleja el estado (y no cambiar tarjetas sueltas, porque se desincronizan).
 function renderizar() {
 
@@ -101,13 +105,15 @@ function pintarGeneros() {
 // Bloque: 🖱️ Eventos (input, change, click, keydown)
 
 // Al escribir en el buscador, guarda el texto y vuelve a pintar.
+// Decisión: evento input, porque filtra con cada letra (y no un botón de buscar, porque es un paso más).
 buscador.addEventListener("input", () => {
     textoBusqueda = buscador.value;
     renderizar();
 });
 
-// Esc en el buscador: lo vacía y vuelve a pintar.
-buscador.addEventListener("keydown", (e) => {
+// Esc en cualquier parte de la página: vacía el buscador y vuelve a pintar.
+// Decisión: keydown en document, porque limpia la búsqueda esté donde esté el foco (y no solo en el buscador, porque habría que volver a él).
+document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
         buscador.value = "";
         textoBusqueda = "";
@@ -130,12 +136,12 @@ generos.addEventListener("click", (e) => {
     renderizar();
 });
 
-// Clic en la lista: el ♥ marca favorita; el resto de la tarjeta abre la modal.
+// Clic en la lista: el ♥ marca o desmarca favorita; el resto de la tarjeta abre la modal.
 // Decisión: delegación en la lista, porque las tarjetas se crean y se borran en cada renderizar() (y no un listener por tarjeta, porque se perderían al repintar).
 lista.addEventListener("click", (e) => {
     const btn = e.target.closest("button");   // el único botón de la tarjeta es el ♥
     if (btn) {
-        // stopPropagation + return: el ♥ no debe abrir la modal
+        // return: el ♥ no llega al código de abrir la modal (stopPropagation: el clic no sube a otros listeners)
         e.stopPropagation();
         alternarEnLista("favoritas", buscarSerie(btn));
         renderizar();
@@ -179,19 +185,85 @@ document.querySelector("#btn-reintentar").addEventListener("click", () => {
 });
 
 // ---------- ¿QUÉ VEO HOY? (reto personal) ----------
-// TODO: click en #btn-que-veo → queVeoHoy()
-//  1. Todas mis series guardadas (las 3 listas juntas) → géneros con flatMap.
-//  2. Contar cada género con reduce → { Drama: 7, Crime: 3 }.
-//  3. El género que más se repite.
-//  4. filter del catálogo: de ese género y que NO esté en mis listas (some).
-//  5. Una al azar: Math.floor(Math.random() * candidatas.length).
-//  6. abrirModal(serie) y escribir el motivo en #modal-motivo (quitarle d-none).
-//  Casos límite: listas vacías o sin candidatas → mensaje para el usuario.
 
-btnQueVeo.addEventListener("click", (e) => {
-    
-});
+// Devuelve un elemento al azar de un array.
+function alAzar(array) {
+    return array[Math.floor(Math.random() * array.length)];
+}
 
-// (abrirModal y los botones de listas de la modal están en modal.js)
+// Abre la modal con la serie y enseña el motivo (después de abrirModal, porque abrirModal lo oculta).
+function recomendar(serie, motivo) {
+    abrirModal(serie);
+    modalMotivo.textContent = motivo;
+    modalMotivo.classList.remove("d-none");
+}
 
+// Recomienda una serie, de lo más parecido a mis gustos a lo menos:
+//  1. Listas vacías → una al azar del catálogo.
+//  2. Del género que más se repite y que no tenga guardada.
+//  3. Ya tengo todas las de ese género → cualquiera que no tenga guardada.
+//  4. Ya tengo todo el catálogo → una de Pendientes, si no de Favoritas, si no de Vistas.
+// Decisión: reduce con un objeto, porque cuenta todos los géneros en una pasada (y no un filter por género, porque recorre la lista muchas veces).
+// Decisión: una función recomendar(), porque los 6 casos abren la modal con un motivo (y no repetir las 3 líneas en cada caso).
+function queVeoHoy() {
+    // Si la API falló no hay catálogo del que elegir.
+    if (seriesOriginales.length === 0) return;
+
+    // Las 3 listas juntas en un solo array.
+    const listas = leerListas();
+    const guardadas = [...listas.favoritas, ...listas.pendientes, ...listas.vistas];
+
+    // Cada serie una sola vez, aunque esté en varias listas (me quedo con la primera vez que sale su id).
+    // Decisión: quitar repetidas antes de contar, porque una serie en dos listas contaría sus géneros dos veces (y no contar por lista, porque inflaría el género).
+    const unicas = guardadas.filter((serie, i) => guardadas.findIndex(({ id }) => id === serie.id) === i);
+
+    // Cuenta cada género: { Drama: 7, Crime: 3 }.
+    const count = unicas.flatMap(({ genres }) => genres).reduce((cuenta, genero) => {cuenta[genero] = (cuenta[genero] ?? 0) + 1; return cuenta;}, {});
+
+    // De más a menos repetido: [["Drama", 7], ["Crime", 3]].
+    const ranking = Object.entries(count).sort((a,b) => b[1] - a[1]);
+
+    // 1. Listas vacías: una serie al azar de todo el catálogo.
+    if (ranking.length === 0) {
+        const serie = alAzar(seriesOriginales);
+        recomendar(serie, `¿Y si empezamos con ${serie.name}?`);
+        return;
+    }
+
+    const [genero, veces] = ranking[0];
+
+    // Series del catálogo que no estén en ninguna de mis listas.
+    const noGuardadas = seriesOriginales.filter(serie => !guardadas.some(({ id }) => id === serie.id));
+
+    // 2. Del género que más se repite.
+    const candidatas = noGuardadas.filter(serie => serie.genres.includes(genero));
+    if (candidatas.length !== 0) {
+        recomendar(alAzar(candidatas), `Porque ${genero} aparece ${veces} ${veces === 1 ? "vez" : "veces"} en tus listas`);
+        return;
+    }
+
+    // 3. Ya tengo todas las de ese género: otra cualquiera que no tenga.
+    if (noGuardadas.length !== 0) {
+        const serie = alAzar(noGuardadas);
+        recomendar(serie, `Ya tienes todas las series de ${genero}. ¿Y si ampliamos gustos con ${serie.name}?`);
+        return;
+    }
+
+    // 4. Ya tengo todo el catálogo: una de mis listas.
+    if (listas.pendientes.length !== 0) {
+        const serie = alAzar(listas.pendientes);
+        recomendar(serie, `¿Y si nos ponemos al día con tus pendientes? Empezando con ${serie.name}`);
+    } else if (listas.favoritas.length !== 0) {
+        const serie = alAzar(listas.favoritas);
+        recomendar(serie, `Vamos a lo seguro con una de tus favoritas: ¿qué tal ${serie.name}?`);
+    } else {
+        const serie = alAzar(listas.vistas);
+        recomendar(serie, `¿Nos volvemos a ver ${serie.name}?`);
+    }
+}
+
+// Clic en "Sorpréndeme": recomienda una serie.
+btnQueVeo.addEventListener("click", queVeoHoy);
+
+// Primera carga de la página.
 iniciar();

@@ -1,76 +1,83 @@
 // =========================================================
 // favoritos.js · Lógica de favoritos.html
+// Usa abrirModal() de modal.js (ahí están también los botones de listas de la modal).
 // =========================================================
 
 // ---------- ESTADO ----------
 
 // Las tres listas guardadas en localStorage.
+// Decisión: leo las listas de localStorage, porque es lo único que comparten las dos páginas (y no seriesOriginales, porque solo existe en index.html).
 let listas = leerListas();
 let listaActiva = "favoritas";   // la pestaña elegida
+
 const lista = document.querySelector("#favoritos");
 const sinFavoritas = document.querySelector("#sin-favoritas");
+const pestanas = document.querySelector("#pestanas");
 
 // ---------- PINTAR ----------
 
-// Pinta las tarjetas de la lista elegida (o el mensaje si está vacía).
+// Pinta las tarjetas de la lista elegida (o el mensaje si está vacía), las estadísticas y los contadores.
 function renderizar() {
-    // TODO: lista[...] → listas[...] en el toggle y en el forEach (lista es el <ul>, listas son los datos).
-    // TODO: #total-favoritas → length.
-    // TODO: #media-favoritas → reduce de rating.average (?? 0), entre length (si es 0, no dividas) → toFixed(1).
-    // TODO: #num-favoritas, #num-pendientes, #num-vistas → length de cada lista.
-
     listas = leerListas();
+    const actual = listas[listaActiva];
 
-    sinFavoritas.classList.toggle("d-none", listas[listaActiva].length !== 0);
+    sinFavoritas.classList.toggle("d-none", actual.length !== 0);
 
     lista.innerHTML = "";
 
-    listas[listaActiva].forEach(serie => {    
-
+    actual.forEach(serie => {
         lista.appendChild(crearTarjeta(serie));
-
     });
 
+    // Total y nota media de la lista elegida (si ninguna tiene nota, "–").
+    // Decisión: la media solo cuenta las series con nota, porque las que no tienen bajarían la media (y no contarlas como 0, porque no es su nota real).
+    const conNota = actual.filter(serie => serie.rating.average);
+    const suma = conNota.reduce((total, serie) => total + serie.rating.average, 0);
+    document.querySelector("#total-favoritas").textContent = actual.length;
+    document.querySelector("#media-favoritas").textContent = conNota.length !== 0 ? (suma / conNota.length).toFixed(1) : "–";
+
+    // Número de series de cada pestaña.
+    document.querySelector("#num-favoritas").textContent = listas.favoritas.length;
+    document.querySelector("#num-pendientes").textContent = listas.pendientes.length;
+    document.querySelector("#num-vistas").textContent = listas.vistas.length;
 }
 
 // ---------- EVENTOS ----------
 
-// Clic en una tarjeta: el ♥ la quita de la lista; el resto abre la modal.
+// Clic en una tarjeta: el ♥ la marca o desmarca como favorita; el resto abre la modal.
+// Decisión: delegación en la lista, porque las tarjetas se crean en cada renderizar() (y no un listener por tarjeta, porque se perderían al repintar).
 lista.addEventListener("click", (e) => {
     const btn = e.target.closest("button");   // el único botón de la tarjeta es el ♥
-    // TODO: buscar la serie: closest("[data-id]").dataset.id → find en listas[listaActiva] (== como en catalogo.js).
-    // TODO: si no es el ♥ (btn === null) → abrirModal(serie) y return (en vez de solo return).
-    if (btn === null) return;
 
-    // TODO: cambiar estas dos líneas por alternarEnLista(listaActiva, serie): toggle("favorita") se pierde al repintar.
-    const tarjeta = btn.closest(".card");
-    tarjeta.classList.toggle("favorita");
-    renderizar();
+    // Buscar la serie de la tarjeta (== porque dataset da texto y id es número).
+    const tarjeta = e.target.closest("[data-id]");
+    if (tarjeta === null) return;   // clic en el hueco entre tarjetas
+    const serie = listas[listaActiva].find(serie => serie.id == tarjeta.dataset.id);
 
-})
+    if (btn === null) {
+        abrirModal(serie);
+    } else {
+        alternarEnLista("favoritas", serie);
+        renderizar();
+    }
+});
 
+// Enter sobre una tarjeta enfocada (con Tab): abre la modal, igual que el clic.
+lista.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.matches("[data-id]")) {
+        abrirModal(listas[listaActiva].find(serie => serie.id == e.target.dataset.id));
+    }
+});
 
 // ---------- PESTAÑAS DE LISTAS ----------
-// TODO: "change" con delegación en #pestanas → listaActiva = e.target.value → renderizar().
 
-// ---------- PLANIFICADOR DE MARATÓN (reto personal) ----------
-// TODO: pintarPlanificador()
-//  - Una fila (list-group-item) por serie de Pendientes (ejemplo en favoritos.html).
-//  - Si Pendientes está vacía → quitar d-none a #maraton-sin-series.
-//
-// TODO: "submit" en #form-maraton (event.preventDefault()) → calcularMaraton()
-//  - Filas marcadas: filter de las filas con el checkbox checked.
-//  - Pasar cada fila a { nombre, episodios, minutos } (map).
-//    minutos = averageRuntime ?? 45  (puede venir null)
-//  - Total de minutos con reduce.
-//  - Pausas: Math.floor((totalEpisodios - 1) / cada) * minutosPausa.
-//  - Hora de fin: new Date() con la hora de #maraton-inicio + minutos,
-//    toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }).
-//  - Pintar #maraton-total ("5 h 20 min"), #maraton-fin, #maraton-episodios,
-//    #maraton-pausas y el horario en #maraton-horario.
-//  - Guardar el plan en sessionStorage (y recuperarlo al cargar la página).
-//
-// Decisión: sessionStorage para el plan, porque … (y no localStorage, porque …)
+// Al cambiar de pestaña, guarda la lista elegida y vuelve a pintar.
+// Decisión: delegación en #pestanas, porque un listener sirve para las 3 (y no uno por pestaña, porque repite código).
+pestanas.addEventListener("change", (e) => {
+    listaActiva = e.target.value;
+    renderizar();
+});
 
+// ---------- ARRANQUE ----------
 
 renderizar();
