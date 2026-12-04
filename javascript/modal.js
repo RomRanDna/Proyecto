@@ -62,7 +62,7 @@ function abrirModal(serie) {
 }
 
 // Pide el resumen de una serie guardada sin él, lo escribe en la modal y lo guarda en sus listas.
-// Decisión: pedirlo al abrir la modal y guardarlo, porque así se arregla solo la primera vez (y no obligar a quitar y volver a añadir la serie).
+// Decisión: pedirlo al abrir la modal y guardarlo, porque así se arregla solo la primera vez (y no obligar a quitar y volver a añadir la serie, porque es trabajo extra para el usuario).
 async function pintarResumen(serie) {
     const celda = document.querySelector("#modal-resumen");
     try {

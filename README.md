@@ -63,7 +63,7 @@ Por cada bloque: qué elegí, por qué y qué alternativa descarté. En el códi
 
 ### 🖱️ Eventos
 - **Elegí:**
-  - `input` en el buscador (filtra al escribir) y `keydown` (`Esc` limpia la búsqueda; `Enter` sobre una tarjeta enfocada abre la modal).
+  - `input` en el buscador (filtra al escribir) y `keydown` (`Esc` limpia la búsqueda, salvo si sale de dentro de la modal, porque ese `Esc` solo la cierra; `Enter` sobre una tarjeta enfocada abre la modal).
   - `change` en el desplegable de orden, en las pestañas de Mis listas y en los botones de listas de la modal.
   - `click` con **delegación** en la lista de tarjetas y en los botones de género, y `click` en "Sorpréndeme", "Reintentar" y el botón de tema.
   - En el catálogo, el ♥ usa `stopPropagation()` + `return` para no abrir la modal.
@@ -164,7 +164,7 @@ Todas las variables están en `:root`, en el bloque 1 de `css/styles.css`. Cambi
 | Maquetación HTML de las dos páginas y `css/styles.css` | Propuesta de paleta, tipografías y estilo "revista de programación de TV", y su maquetación con Bootstrap. Después, simplificar el CSS usando clases de Bootstrap, la cabecera fija (`sticky-top`) y el botón "volver arriba". |
 | Revisión de mi JS | Encontrar fallos en mi código: me daba pistas y tareas, y yo lo corregía (por ejemplo, la nota `null`, los géneros vacíos, el `innerHTML +=` en `tarjetas.js`, `lista`/`listas` en `favoritos.js` y los nombres mal escritos en `queVeoHoy()`). |
 | Arreglo de dos limitaciones | Código para quitar las series repetidas antes de contar géneros en `queVeoHoy()` y para pedir el resumen que faltaba a las series guardadas antes (`obtenerResumen()` en `api.js`, `pintarResumen()` en `modal.js`). |
-| Comentarios del código | Escribir los comentarios de todos los archivos (incluidos los `// Decisión:` de cada bloque) a partir de mi código, para que se entienda qué hace cada parte. |
+| Comentarios del código | Escribir los comentarios de todos los archivos a partir de mi código, para que se entienda qué hace cada parte. Al final, revisar que todos los `// Decisión:` siguen la estructura "X, porque … (y no Y, porque …)". |
 | Este README | Redactar la documentación a partir del proyecto para documentarlo todo de forma rápida; después la revisé y la ajusté yo. |
 
 ### Dónde NO usé IA y por qué

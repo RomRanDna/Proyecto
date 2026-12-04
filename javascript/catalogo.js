@@ -111,10 +111,11 @@ buscador.addEventListener("input", () => {
     renderizar();
 });
 
-// Esc en cualquier parte de la página: vacía el buscador y vuelve a pintar.
+// Esc en cualquier parte de la página: vacía el buscador y vuelve a pintar (si la modal está abierta, Esc solo la cierra).
 // Decisión: keydown en document, porque limpia la búsqueda esté donde esté el foco (y no solo en el buscador, porque habría que volver a él).
+// Decisión: ignorar el Esc que sale de dentro de la modal con closest(".modal"), porque ese Esc es para cerrarla (y no limpiar siempre, porque se perdería la búsqueda al cerrar la modal).
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+    if (e.key === "Escape" && e.target.closest(".modal") === null) {
         buscador.value = "";
         textoBusqueda = "";
         renderizar();
@@ -204,7 +205,7 @@ function recomendar(serie, motivo) {
 //  3. Ya tengo todas las de ese género → cualquiera que no tenga guardada.
 //  4. Ya tengo todo el catálogo → una de Pendientes, si no de Favoritas, si no de Vistas.
 // Decisión: reduce con un objeto, porque cuenta todos los géneros en una pasada (y no un filter por género, porque recorre la lista muchas veces).
-// Decisión: una función recomendar(), porque los 6 casos abren la modal con un motivo (y no repetir las 3 líneas en cada caso).
+// Decisión: una función recomendar(), porque los 6 casos abren la modal con un motivo (y no repetir las 3 líneas en cada caso, porque habría que cambiarlas en 6 sitios).
 function queVeoHoy() {
     // Si la API falló no hay catálogo del que elegir.
     if (seriesOriginales.length === 0) return;

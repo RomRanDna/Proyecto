@@ -9,7 +9,7 @@ const btnTema = document.querySelector("#btn-tema");
 
 // ---------- LISTAS (favoritas, pendientes, vistas) ----------
 // Decisión: localStorage, porque las listas deben seguir al cerrar el navegador (y no sessionStorage, porque se borra al cerrar la pestaña).
-// Decisión: guardo un objeto con los datos de la serie (también el resumen para la modal), porque Mis listas no pide la API (y no solo el id, porque tendría que volver a pedirla).
+// Decisión: guardo un objeto con los datos y el resumen de la serie, porque Mis listas no pide la API (y no solo el id, porque tendría que volver a pedirla).
 
 // Devuelve las tres listas guardadas (o vacías si no hay nada).
 function leerListas() {
@@ -34,6 +34,7 @@ function alternarEnLista(nombreLista, serie) {
     if (estaEnLista(nombreLista, serie.id)) {
         listas[nombreLista] = listas[nombreLista].filter(({id}) => id !== serie.id);
     } else {
+        // Decisión: desestructuración + spread, porque copio solo los campos que uso y creo un array nuevo (y no push de la serie entera, porque guardaría datos que no uso).
         const {id, name, image, genres, rating, language, averageRuntime, summary} = serie;
         listas[nombreLista] = [...listas[nombreLista], {id, name, image, genres, rating, language, averageRuntime, summary}];
     }
